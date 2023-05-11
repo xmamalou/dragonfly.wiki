@@ -30,6 +30,7 @@ These macros refer to various interpretations for a 2D rectangle-like object, wi
 ### Creation
 - `dflWindowCreate`: Create a window according to some specified values 
   * **RETURNS**: a handle to a `DflWindow` object. If failure, will return `NULL`. Possible reasons:
+    * The referenced Vulkan instance is either NULL or doesn't support presentation.
     * GLFW failed to initialize
     * GLFW failed to create a window
   * **PARAMETERS**
@@ -38,8 +39,20 @@ These macros refer to various interpretations for a 2D rectangle-like object, wi
 
 ### Transformation
 - `dflWindowReshape`: Reshape the dimensions of the window, its extent or its resolution
-  * Doesn't return anything
+  * Doesn't return anything. Shouldn't fail.
   * **PARAMETERS**
     * `struct DflVec2D rect`: size of new rectangle
     * `int type`: how to interpret the rectangle (see Macros/Rectangles)
     * `DflWindow* pWindow`: pointer to the window to reshape.
+- `dflWindowReposition`: Reposition the window
+  * Doesn't return anything. Shouldn't fail.
+  * **PARAMETERS**
+    * `DflVec2d pos`: The size of the new window
+    * `DflWindow* pWindow`: pointer to the window to reposition.
+  * **NOTES**
+    * According to the GLFW documentation, repositioning a visible window with no good reason is bad UX. Thus, avoid using it with no good reason.
+- `dflWindowChangeMode`: Change the mode of a window
+  * Doesn't return anything. Shouldn't fail.
+  * **PARAMETERS**
+    * `int mode`: a flag for the mode of the window (see Macros/Window Modes)
+    * `DflWindow* pWindow`: pointer to the window to change the mode of.
