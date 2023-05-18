@@ -5,16 +5,16 @@ The `Render/Window.h` header contains various important types and functions usef
 ## Macros
 #### Window modes
 ```c
-DFL_WINDOWED 0 // Flag for a windowed mode window
-DFL_FULLSCREEN 1 // Flag for a fullscreen window
-DFL_BORDERLESS 2 // Flag for a borderless window
+#define DFL_WINDOWED 0 // Flag for a windowed mode window
+#define DFL_FULLSCREEN 1 // Flag for a fullscreen window
+#define DFL_BORDERLESS 2 // Flag for a borderless window
 ```
 #### Rectangles
 These macros refer to various interpretations for a 2D rectangle-like object, within the context of window management
 ```c
-DFL_DIMENSIONS 0 // Interpret rectangle as window dimensions
-DFL_VIEWPORT 1 // Interpret rectangle as swapchain extent [currently not implemented]
-DFL_RESOLUTION 2 // Interpret rectangle as image resolution [currently not implemented]
+#define DFL_DIMENSIONS 0 // Interpret rectangle as window dimensions
+#define DFL_VIEWPORT 1 // Interpret rectangle as swapchain extent [currently not implemented]
+#define DFL_RESOLUTION 2 // Interpret rectangle as image resolution [currently not implemented]
 ```
 
 ## Types
