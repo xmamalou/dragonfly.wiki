@@ -1,4 +1,4 @@
-The `Render/Window.h` header contains various important types and functions useful for window management.
+The `Render/Window.h` header contains various important types and functions useful for window management. (Handles are defined in `Data.h`)
 
 # Macros
 ### Window modes
