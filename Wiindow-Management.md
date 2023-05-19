@@ -52,7 +52,7 @@ An opaque handle for a window object.
 ```c
 DflWindow dflWindowCreate(struct DflWindowInfo* pInfo);
 ```
-Create a window according to some specified values 
+Create an uninitialized window according to some specified values. The window created by this function cannot be used yet to present stuff to. Use `dflSessionBindWindow` to fully initialize it.
 * **RETURNS**: a handle to a `DflWindow` object. If failure, will return `NULL`. Possible reasons:
   * The referenced Vulkan instance is either NULL or doesn't support presentation.
   * GLFW failed to initialize
