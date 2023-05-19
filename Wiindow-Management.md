@@ -41,8 +41,9 @@ Window related information
 
 ### DflWindow
 ```c
-DFL_MAKE_HANDLE(DflWindow) // DflWindow - Opaque handle for a window object 
+DFL_MAKE_HANDLE(DflWindow)
 ```
+An opaque handle for a window object. 
 
 # Functions
 ## Initialize
