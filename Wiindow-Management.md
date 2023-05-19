@@ -1,13 +1,13 @@
 The `Render/Window.h` header contains various important types and functions useful for window management.
 
-## Macros
-#### Window modes
+# Macros
+### Window modes
 ```c
 #define DFL_WINDOWED 0 // Flag for a windowed mode window
 #define DFL_FULLSCREEN 1 // Flag for a fullscreen window
 #define DFL_BORDERLESS 2 // Flag for a borderless window
 ```
-#### Rectangles
+### Rectangles
 These macros refer to various interpretations for a 2D rectangle-like object, within the context of window management
 ```c
 #define DFL_DIMENSIONS 0 // Interpret rectangle as window dimensions
@@ -15,8 +15,8 @@ These macros refer to various interpretations for a 2D rectangle-like object, wi
 #define DFL_RESOLUTION 2 // Interpret rectangle as image resolution [currently not implemented]
 ```
 
-## Types
-#### DflWindowInfo
+# Types
+### DflWindowInfo
 ```c
 struct DflWindowInfo { 
   struct DflVec2D dim;
@@ -39,15 +39,15 @@ Window related information
 * `rate`: freshrate
 * `pos`: position of the window relative to the screen
 
-#### DflWindow
+### DflWindow
 ```c
 DFL_MAKE_HANDLE(DflWindow) // DflWindow - Opaque handle for a window object 
 ```
 
-## Functions
-### Initialize
+# Functions
+## Initialize
 
-#### dflWindowCreate
+### dflWindowCreate
 ```c
 DflWindow dflWindowCreate(struct DflWindowInfo* pInfo);
 ```
@@ -59,9 +59,9 @@ Create a window according to some specified values
 * **PARAMETERS**
   * `pInfo`: pointer to information about the window; set to `NULL` for default values; omit fields for default values for these specific fields.
 
-### Change
+## Change
 
-#### dflWindowReshape
+### dflWindowReshape
 ```c 
 void dflWindowReshape(int type, struct DflVec2D rect, DflWindow* pWindow);
 ``` 
@@ -72,7 +72,7 @@ Reshape the dimensions of the window, its extent or its resolution
   * `type`: how to interpret the rectangle (see Macros/Rectangles)
   * `pWindow`: pointer to the window to reshape.
 
-#### dflWindowReposition
+### dflWindowReposition
 ```c
 void dflWindowReposition(struct DflVec2D pos, DflWindow* pWindow);
 ```
@@ -84,7 +84,7 @@ Reposition the window
 * **NOTES**
   * According to the GLFW documentation, repositioning a visible window with no good reason is bad UX. Thus, avoid using it with no good reason.
 
-#### dflWindowChangeMode
+### dflWindowChangeMode
 ```c
 void dflWindowChangeMode(int mode, DflWindow* pWindow);
 ``` 
@@ -94,7 +94,7 @@ Change the mode of a window
     * `mode`: a flag for the mode of the window (see Macros/Window Modes)
     * `pWindow`: pointer to the window to change the mode of.
 
-#### dflWindowRename
+### dflWindowRename
 ```c
 void dflWindowRename(const char* name, DflWindow* pWindow);
 ``` 
@@ -104,7 +104,7 @@ Change the title of a window
   * `name`: the new title of the window.
   * `pWindow`: pointer to the window to rename.
 
-#### dflWindowChangeIcon
+### dflWindowChangeIcon
 ```c
 void dflWindowChangeIcon(const char* icon, DflWindow* pWindow);
 ```
@@ -116,8 +116,8 @@ Change the icon of a window
   * `icon`: the path to the new icon.
   * `pWindow`: pointer to the window to change the icon of.
 
-### Get & Set
-#### dflWindowRectGet
+## Get & Set
+### dflWindowRectGet
 ```c
 struct DflVec2D dflWindowRectGet(int type, DflWindow window)
 ```
@@ -127,7 +127,7 @@ struct DflVec2D dflWindowRectGet(int type, DflWindow window)
   * `type`: what rectangle to get the dimensions of.
   * `window`: the window to get the rectangle of.
 
-#### dflWindowPosGet
+### dflWindowPosGet
 ```c
 struct DflVec2D dflWindowPosGet(DflWindow window);
 ```
@@ -136,22 +136,22 @@ struct DflVec2D dflWindowPosGet(DflWindow window);
 * **PARAMETERS**
   * `window`: the window to get the position of.
 
-#### dflMonitorNumGet (Not implemented yet)
+### dflMonitorNumGet (Not implemented yet)
 ```c
 int dflMonitorNumGet();
 ```
 **Get** the number of monitors a machine is connected to.
 * **RETURNS**: an `int` that specifies the amount of monitors connected to a computer.
 
-#### dflPrimaryMonitorPosGet
+### dflPrimaryMonitorPosGet
 ```c
 struct DflVec2D dflPrimaryMonitorPosGet();
 ```
 **Get** the position of the primary monitor in terms of the virtual screen space.
 * **RETURNS**: a `struct DflVec2D` object that contains the coordinates of the primary monitor.
 
-### Destroy
-#### dflWindowDestroy
+## Destroy
+### dflWindowDestroy
 ```c
 void dflWindowDestroy(DflWindow* pWindow);
 ```
@@ -160,7 +160,7 @@ Destroy a window and free its resources.
 * **PARAMETERS**:
   * `pWindow`: pointer of window to destroy.
 
-## Callbacks
+# Callbacks
 Dragonfly supports the usage of callbacks to get notified or extend the functionality of some functions. There are two constructs associated with those:
 ```c
 typedef void (*DflNameOfFunctionCLBK)(/* arguments */);
