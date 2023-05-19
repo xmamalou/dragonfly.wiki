@@ -31,11 +31,11 @@ struct DflWindowInfo {
 ```
 Window related information
 * `dim`: window dimensions
-* `view`: extent of swapchain (effectively how much of the actual window is used)
+* `view`: extent of the window to be used
 * `res`: resolution of images presented to window
 * `name`: name of the window 
 * `icon`: **path** to the window icon
-* `mode`: mode for the window (see section Macros/Window Modes)
+* `mode`: mode for the window (see section [Window Modes](#Window-Modes))
 * `rate`: freshrate
 * `pos`: position of the window relative to the screen
 
