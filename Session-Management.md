@@ -50,3 +50,27 @@ An opaque handle that represents the Dragonfly session.
 DFL_MAKE_HANDLE(DflPhysicalDeviceList)
 ```
 An opaque handle that represents all GPUs available in the system.
+
+### DflDevice
+```c
+DFL_MAKE_HANDLE(DflDevice)
+```
+An opaque handle that represents a logical abstraction over a GPU.
+
+# Functions
+## Initialize
+
+### dflSessionCreate
+```c
+DflSession dflSessionCreate(struct DflSessionInfo* pInfo);
+```
+Creates a session for the renderer to use to store process-specific information.
+* **RETURNS** a `DflSession` handle, `NULL` if failure. Possible reasons:
+  * Generic out of memory error 
+  * Vulkan couldn't find any layers on your machine (only applicable if `DFL_SESSION_CRITERIA_DO_DEBUG` is enabled)
+  * Vulkan couldn't find the layers it wants on your machine (only applicable if `DFL_SESSION_CRITERIA_DO_DEBUG` is enabled)
+  * Vulkan couldn't initiate the debugging functions (only applicable if `DFL_SESSION_CRITERIA_DO_DEBUG` is enabled)
+  * Vulkan couldn't find the extensions it wants on your machine
+* **PARAMETERS**:
+  * `pInfo`: a pointer to the session info (use `NULL` for default values)
+  
