@@ -95,9 +95,9 @@ Binds an **existing** window to a surface. If the window is already bound, the f
 void dflSessionInitWindow(struct DflWindowInfo* pWindowInfo, DflWindow* pWindow, DflSession* pSession);
 ```
 Creates a window and binds it to a surface. 
-* Doesn't return anything. `pWindow` should point to a valid `DflWindow` object on success. On failure, it will be `NULL`. Check [`dflSessionBindWindow`](#dflSessionBindWindow) and [`dflWindowCreate`](github.com/xmamalou/dragonfly/wiki/Window-Management#dflWindowCreate) for possible reasons for failure.
+* Doesn't return anything. `pWindow` should point to a valid `DflWindow` object on success. On failure, it will be `NULL`. Check [`dflSessionBindWindow`](#dflSessionBindWindow) and [`dflWindowCreate`](#dflWindowCreate) for possible reasons for failure.
 * **PARAMETERS**
-  * `pWindowInfo`: pointer to information about the window. See [`DflWindowInfo`](github.com/xmamalou/dragonfly/wiki/Window-Management#DflWindowInfo) for more information
+  * `pWindowInfo`: pointer to information about the window. See [`DflWindowInfo`](#DflWindowInfo) for more information
   * `pWindow`: pointer to be used to initiate the window.
   * `pSession`: pointer to the session the window will be bound to.
 * **NOTES**:
