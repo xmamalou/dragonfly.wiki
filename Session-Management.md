@@ -1,0 +1,46 @@
+`Render/Session.h` defines types and functions useful for the management of a Dragonfly session.
+
+# Macros
+```c
+#define DFL_VERSION(major, minor, patch) VK_MAKE_API_VERSION(0, major, minor, patch)
+```
+A wrapper of the `VK_MAKE_API_VERSION` macro. Use it for versioning numbers.
+
+### Session Criteria
+Session criteria are flags used when creating a Dragonfly Session
+```c
+#define DFL_SESSION_CRITERIA_NONE 0 // Do normal behaviour
+#define DFL_SESSION_CRITERIA_ONLY_OFFSCREEN 1 // Don't try to initialize onscreen rendering structures (like surfaces or swapchains)
+#define DFL_SESSION_CRITERIA_DO_DEBUG 2 // Enable validation layers (if they exist on the machine)
+```
+
+### GPU Criteria
+GPU criteria are flags used when creating a device for Dragonfly to use
+```c
+#define DFL_GPU_CRITERIA_NONE 0 // Do normal behaviour
+#define DFL_GPU_CRITERIA_ONLY_OFFSCREEN 1 // Don't try to initialize onscreen rendering structures (like presentation queues)
+#define DFL_GPU_CRITERIA_LOW_PERFORMANCE 2 // Instead of choosing the best GPU, Dragonfly will choose the worst GPU, should the user not choose manually a GPU
+#define DFL_GPU_CRITERIA_ABUSE_MEMORY 4 // Instead of leaving wiggle room when allocating memory, Dragonfly will choose as much as it can
+#define DFL_GPU_CRITERIA_ALL_QUEUES 8 // Instead of reserving one queue per category, reserve them all.
+```
+
+# Types
+### DflSessionInfo
+```c
+struct DflSessionInfo 
+{
+   const char* appName;
+   uint32_t appVersion;
+   uint32_t sessionCriteria;
+};
+```
+Information about the session.
+* `appName`: Name of the app.
+* `appVersion`: Version number. Use [`DFL_VERSION`](#Macros).
+* `sessionCriteria`: Session Criteria. Use [`DFL_SESSION_CRITERIA_*`](#Session-Criteria) flags.
+
+### DflPhysicalDeviceList
+```c
+DFL_MAKE_HANDLE(DflPhysicalDeviceList)
+```
+An opaque handle that represents all GPUs available in the system.
