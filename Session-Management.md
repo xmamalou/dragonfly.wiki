@@ -72,5 +72,5 @@ Creates a session for the renderer to use to store process-specific information.
   * Vulkan couldn't initiate the debugging functions (only applicable if `DFL_SESSION_CRITERIA_DO_DEBUG` is enabled)
   * Vulkan couldn't find the extensions it wants on your machine
 * **PARAMETERS**:
-  * `pInfo`: a pointer to the session info (use `NULL` for default values)
+  * `pInfo`: a pointer to the session info (use `NULL` for default values, or omit fields)
   
