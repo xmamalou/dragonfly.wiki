@@ -70,7 +70,7 @@ void dflWindowReshape(int type, struct DflVec2D rect, DflWindow* pWindow);
 Reshape the dimensions of the window, its extent or its resolution
 * **PARAMETERS**
   * `rect`: size of new rectangle
-  * `type`: how to interpret the rectangle (see Macros/Rectangles)
+  * `type`: how to interpret the rectangle (see [Rectangles](#Rectangles))
   * `pWindow`: pointer to the window to reshape.
 * **NOTES**
   * Function does not do anything if `pWindow` pointer points to `NULL` or is `NULL` itself; undefined behaviour if pointer points to invalid object or is invalid in general.
@@ -93,7 +93,7 @@ void dflWindowChangeMode(int mode, DflWindow* pWindow);
 ``` 
 Change the mode of a window
   * **PARAMETERS**
-    * `mode`: a flag for the mode of the window (see Macros/Window Modes)
+    * `mode`: a flag for the mode of the window (see [Window Modes](#Window-Modes))
     * `pWindow`: pointer to the window to change the mode of; function does not execute if pointer points to `NULL` or is `NULL` itself; undefined behaviour if pointer points to invalid object or is invalid in general.
 * **NOTES**
   * Function does not do anything if `pWindow` pointer points to `NULL` or is `NULL` itself; undefined behaviour if pointer points to invalid object or is invalid in general.
