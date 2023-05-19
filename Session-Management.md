@@ -39,6 +39,12 @@ Information about the session.
 * `appVersion`: Version number. Use [`DFL_VERSION`](#Macros).
 * `sessionCriteria`: Session Criteria. Use [`DFL_SESSION_CRITERIA_*`](#Session-Criteria) flags.
 
+### DflSession
+```c
+DFL_MAKE_HANDLE(DflSession)
+```
+An opaque handle that represents the Dragonfly session.
+
 ### DflPhysicalDeviceList
 ```c
 DFL_MAKE_HANDLE(DflPhysicalDeviceList)
