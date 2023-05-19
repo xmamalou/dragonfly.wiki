@@ -73,4 +73,32 @@ Creates a session for the renderer to use to store process-specific information.
   * Vulkan couldn't find the extensions it wants on your machine
 * **PARAMETERS**:
   * `pInfo`: a pointer to the session info (use `NULL` for default values, or omit fields)
-  
+
+### dflSessionBindWindow
+```c
+int dflSessionBindWindow(DflWindow* pWindow, DflSession* pSession);
+```
+Binds an **existing** window to a surface. If the window is already bound, the function will do nothing and exit successfully
+* **RETURNS** an error code:
+  * `DFL_SUCCESS` on success.
+  * `DFL_GENERIC_OOM_ERROR` on out-of-memory error.
+  * `DFL_GENERIC_NULL_POINTER_ERROR` if passed arguments are `NULL`
+  * `DFL_VULKAN_SURFACE_ERROR`, if Vulkan is unable to create the surface for the window
+* **PARAMETERS**:
+  * `pWindow`: the pointer to the window handle
+  * `pSession`: the pointer to the session handle
+* **NOTES**:
+  * The function will have undefined behaviour if either `pWindow` or `pSession` are invalid pointers or don't point to valid `DflWindow` or `DflSession` objects respectively
+
+### dflSessionInitWindow
+```c
+void dflSessionInitWindow(struct DflWindowInfo* pWindowInfo, DflWindow* pWindow, DflSession* pSession);
+```
+Creates a window and binds it to a surface. 
+* Doesn't return anything. `pWindow` should point to a valid `DflWindow` object on success. On failure, it will be `NULL`. Check [`dflSessionBindWindow`](#dflSessionBindWindow) and [`dflWindowCreate`](github.com/xmamalou/dragonfly/wiki/Window-Management#dflWindowCreate) for possible reasons for failure.
+* **PARAMETERS**
+  * `pWindowInfo`: pointer to information about the window. See [`DflWindowInfo`](github.com/xmamalou/dragonfly/wiki/Window-Management#DflWindowInfo) for more information
+  * `pWindow`: pointer to be used to initiate the window.
+  * `pSession`: pointer to the session the window will be bound to.
+* **NOTES**:
+  * Dragonfly will **not** attempt to overwrite an existing window (or whatever pointer is passed to this function that isn't `NULL`).
