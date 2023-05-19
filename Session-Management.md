@@ -98,7 +98,7 @@ Creates a window and binds it to a surface.
 * Doesn't return anything. `pWindow` should point to a valid `DflWindow` object on success. On failure, it will be `NULL`. Check [`dflSessionBindWindow`](#dflSessionBindWindow) and [`dflWindowCreate`](https://github.com/xmamalou/dragonfly/wiki/Window-Management#dflWindowCreate) for possible reasons for failure.
 * **PARAMETERS**
   * `pWindowInfo`: pointer to information about the window. See [`DflWindowInfo`](https://github.com/xmamalou/dragonfly/wiki/Window-Management#dflwindowinfo) for more information
-  * `pWindow`: pointer to be used to initiate the window.
+  * `pWindow`: pointer to be used to initiate the window. It should **ALWAYS** point to a `NULL` value
   * `pSession`: pointer to the session the window will be bound to.
 * **NOTES**:
   * Dragonfly will **not** attempt to overwrite an existing window (or whatever pointer is passed to this function that isn't `NULL`).
