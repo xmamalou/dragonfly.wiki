@@ -1,4 +1,4 @@
-`Render/Session.h` defines types and functions useful for the management of a Dragonfly session.
+`Render/Session.h` defines types and functions useful for the management of a Dragonfly session. (Handles are defined in `Data.h`)
 
 # Macros
 ```c
