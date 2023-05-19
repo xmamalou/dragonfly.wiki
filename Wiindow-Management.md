@@ -53,7 +53,7 @@ An opaque handle for a window object.
 DflWindow dflWindowCreate(struct DflWindowInfo* pInfo);
 ```
 Create an uninitialized window according to some specified values. The window created by this function cannot be used yet to present stuff to. Use `dflSessionBindWindow` to fully initialize it.
-* **RETURNS**: a handle to a `DflWindow` object. If failure, will return `NULL`. Possible reasons:
+* **RETURNS**: a handle to a `DflWindow` object. Upon failure, it will return `NULL`. Possible reasons:
   * GLFW failed to initialize
   * GLFW failed to create a window
 * **PARAMETERS**
