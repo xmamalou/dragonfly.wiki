@@ -36,7 +36,7 @@ Window related information
 * `name`: name of the window 
 * `icon`: **path** to the window icon
 * `mode`: mode for the window (see section [Window Modes](#Window-Modes))
-* `rate`: freshrate
+* `rate`: framerate
 * `pos`: position of the window relative to the screen
 
 ### DflWindow
