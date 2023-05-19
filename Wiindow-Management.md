@@ -161,6 +161,15 @@ struct DflVec2D dflPrimaryMonitorPosGet();
 **Get** the position of the primary monitor in terms of the virtual screen space.
 * **RETURNS**: a `struct DflVec2D` object that contains the coordinates of the primary monitor.
 
+### dflWindowShouldCloseGet
+```c
+bool dflWindowShouldCloseGet(DflWindow window);
+```
+**Get** whether the user has set off an event to close the window
+* **RETURNS**: a `bool` that is `true` if the window is set to close. `false` otherwise.
+* **PARAMETERS**
+  * `window`: the window to query.
+
 ## Destroy
 ### dflWindowDestroy
 ```c
