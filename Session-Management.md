@@ -45,12 +45,6 @@ DFL_MAKE_HANDLE(DflSession)
 ```
 An opaque handle that represents the Dragonfly session.
 
-### DflPhysicalDeviceList
-```c
-DFL_MAKE_HANDLE(DflPhysicalDeviceList)
-```
-An opaque handle that represents all GPUs available in the system.
-
 ### DflDevice
 ```c
 DFL_MAKE_HANDLE(DflDevice)
@@ -92,13 +86,71 @@ Binds an **existing** window to a surface. If the window is already bound, the f
 
 ### dflSessionInitWindow
 ```c
-void dflSessionInitWindow(struct DflWindowInfo* pWindowInfo, DflWindow* pWindow, DflSession* pSession);
+int dflSessionInitWindow(struct DflWindowInfo* pWindowInfo, DflWindow* pWindow, DflSession* pSession);
 ```
 Creates a window and binds it to a surface. 
-* Doesn't return anything. `pWindow` should point to a valid `DflWindow` object on success. On failure, it will be `NULL`. Check [`dflSessionBindWindow`](#dflSessionBindWindow) and [`dflWindowCreate`](https://github.com/xmamalou/dragonfly/wiki/Window-Management#dflWindowCreate) for possible reasons for failure.
+* **RETURNS** error code:
+  * `DFL_SUCCESS` on success.
+  * `DFL_GENERIC_NULL_POINTER_ERROR` on passing null `pWindow` pointer.
+  * `DFL_GENERIC_ALREADY_INITIALIZED_ERROR` on passing an already initialized `DflWindow` object.
+  * any error code from [dflSessionBindWindow](#dflSessionBindWindow)
 * **PARAMETERS**
   * `pWindowInfo`: pointer to information about the window. See [`DflWindowInfo`](https://github.com/xmamalou/dragonfly/wiki/Window-Management#dflwindowinfo) for more information
   * `pWindow`: pointer to be used to initiate the window. It should **ALWAYS** point to a `NULL` value
   * `pSession`: pointer to the session the window will be bound to.
+
+### dflDeviceInit
+```c
+int dflDeviceInit(int GPUCriteria, int choice, DflDevice* pDevices, DflSession* pSession);
+```
+Initialized a device to be used by Dragonfly.
+* **RETURNS** an error code:
+  * `DFL_SUCCESS` on success.
+  * `DFL_GENERIC_NULL_POINTER_ERROR` on `pDevices` being a `NULL` pointer.
+  * `DFL_GENERIC_OUT_OF_BOUNDS_ERROR` on `choice` being out of bounds (equal or greater than the number of available devices on the system).
+  * `DFL_GENERIC_ALREADY_INITIALIZED_ERROR` on device pointed to by `choice` in `pDevices` being already initialized.
+  * `DFL_VULKAN_DEVICE_ERROR` on failure to create device. If this error is given, then that means that the desired device lacks the extensions required.
+* **PARAMETERS**:
+  * `GPUCriteria`: criteria for how the GPU is to be used
+  * `choice`: device to be chosen from the array. Remember that numbering starts from `0`. If given any negative number, Dragonfly will rank the devices and choose the best one (or worst one, if the `DFL_GPU_CRITERIA_LOW_PERFORMANCE` flag is set) [currently not implemented].
+  * `pDevices`: the array of devices to use.
+  * `pSession`: pointer to the array to use.
+
+## Get & Set
+### dflSessionDevicesGet
+```c
+DflDevice* dflSessionDevicesGet(int* pCount, DflSession* pSession);
+```
+Gets all available devices in the system. Passes count of devices in system into `pCount`
+* **RETURNS**: an array of `DflDevice` handles. `NULL` if failure. Possible reasons:
+  * Generic out of memory error.
+  * No devices (that support Vulkan) were found in the system.
+  * No devices have queues in them that Vulkan can use.
+* **PARAMETERS**
+  * `pCount`: pointer to amount of devices in the system. Is overwritten every time it's passed to the function.
+  * `pSession`: pointer to the session to use. If Session has no associated surfaces with it, Dragonfly assumes that the user will not use onscreen rendering.
 * **NOTES**:
-  * Dragonfly will **not** attempt to overwrite an existing window (or whatever pointer is passed to this function that isn't `NULL`).
+  * Currently, this function doesn't do any checks on whether the devices have the necessary queue types (graphics, present, compute, tranfer), only that the device has queues. This will change in the future
+
+## Destroy
+### dflSessionEnd
+```c
+void dflSessionEnd(DflSession* pSession);
+```
+Destroy the session and free its resources.
+* Doesn't return anything.
+* **PARAMETERS**:
+  * `pSession`: pointer to the session to destroy.
+
+### dflDeviceDestroy
+```c
+void dflDeviceDestroy(int choice, DflDevice* pDevices, DflSession* pSession);
+```
+Destroy a device and free its resoures.
+* Doesn't return anything. 
+* **PARAMETERS**:
+  * `choice`: device to destroy.
+  * `pDevices`: array to devices.
+  * `pSession`: pointer to session device is bound to.
+* **NOTES**:
+  * `dflDeviceDestroy` will silently "fail" if `choice` is either negative or out of bounds. Make sure that none of those two things happen.
