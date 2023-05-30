@@ -68,9 +68,9 @@ Creates a session for the renderer to use to store process-specific information.
 * **PARAMETERS**:
   * `pInfo`: a pointer to the session info (use `NULL` for default values, or omit fields)
 
-### dflSessionBindWindow
+### dflWindowBindToSession
 ```c
-int dflSessionBindWindow(DflWindow* pWindow, DflSession* pSession);
+int dflWindowBindToSession(DflWindow* pWindow, DflSession* pSession);
 ```
 Binds an **existing** window to a surface. If the window is already bound, the function will do nothing and exit successfully
 * **RETURNS** an error code:
@@ -85,9 +85,9 @@ Binds an **existing** window to a surface. If the window is already bound, the f
 * **NOTES**:
   * The function will have undefined behaviour if either `pWindow` or `pSession` are invalid pointers or don't point to valid `DflWindow` or `DflSession` objects respectively
 
-### dflSessionInitWindow
+### dflWindowInitForSession
 ```c
-int dflSessionInitWindow(struct DflWindowInfo* pWindowInfo, DflWindow* pWindow, DflSession* pSession);
+int dflWindowInitForSession(struct DflWindowInfo* pWindowInfo, DflWindow* pWindow, DflSession* pSession);
 ```
 Creates a window and binds it to a surface. 
 * **RETURNS** error code:
@@ -100,9 +100,9 @@ Creates a window and binds it to a surface.
   * `pWindow`: pointer to be used to initiate the window. It should **ALWAYS** point to a `NULL` value
   * `pSession`: pointer to the session the window will be bound to.
 
-### dflDeviceInit
+### dflDeviceInitForSession
 ```c
-int dflDeviceInit(int GPUCriteria, int choice, DflDevice* pDevices, DflSession* pSession);
+int dflDeviceInitForSession(int GPUCriteria, int choice, DflDevice* pDevices, DflSession* pSession);
 ```
 Initialized a device to be used by Dragonfly.
 * **RETURNS** an error code:
@@ -134,9 +134,9 @@ Gets all available devices in the system. Passes count of devices in system into
   * Currently, this function doesn't do any checks on whether the devices have the necessary queue types (graphics, present, compute, tranfer), only that the device has queues. This will change in the future
 
 ## Destroy
-### dflSessionEnd
+### dflSessionDestroy
 ```c
-void dflSessionEnd(DflSession* pSession);
+void dflSessionDestroy(DflSession* pSession);
 ```
 Destroy the session and free its resources.
 * Doesn't return anything.
