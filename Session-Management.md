@@ -77,6 +77,7 @@ Binds an **existing** window to a surface. If the window is already bound, the f
   * `DFL_SUCCESS` on success.
   * `DFL_GENERIC_OOM_ERROR` on out-of-memory error.
   * `DFL_GENERIC_NULL_POINTER_ERROR` if passed arguments are `NULL`
+  * `DFL_GENERIC_OVERFLOW_ERROR` if you attempt to create more surfaces than the maximum (Currently 64).
   * `DFL_VULKAN_SURFACE_ERROR`, if Vulkan is unable to create the surface for the window
 * **PARAMETERS**:
   * `pWindow`: the pointer to the window handle
