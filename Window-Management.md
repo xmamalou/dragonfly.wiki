@@ -22,8 +22,10 @@ struct DflWindowInfo {
   struct DflVec2D dim;
   struct DflVec2D view;
   struct DflVec2D res;
-  const char* name;
-  const char* icon;
+
+  char name[DFL_MAX_CHAR_COUNT];
+  char icon[DFL_MAX_CHAR_COUNT];
+
   int mode;
   int rate;
   struct DflVec2D pos;
