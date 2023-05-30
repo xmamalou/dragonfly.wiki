@@ -209,10 +209,22 @@ bool dflWindowShouldCloseGet(DflWindow window);
 ```c
 void dflWindowDestroy(DflWindow* pWindow);
 ```
-Destroy a window and free its resources.
+Destroy an **uninitialized** window and free its resources.
 * Doesn't return anything
 * **PARAMETERS**:
   * `pWindow`: pointer of window to destroy.
+* **NOTES**
+  * Function does not do anything if `pWindow` pointer points to `NULL` or is `NULL` itself; undefined behaviour if pointer points to invalid object or is invalid in general.
+
+### dflWindowDestroyForSession
+```c
+void dflWindowDestroyForSession(DflWindow* pWindow, DflSession* pSession);
+```
+Destroy a window and its surface and free its resources.
+* Doesn't return anything
+* **PARAMETERS**:
+  * `pWindow`: pointer of window to destroy.
+  * `pSession`: pointer of session the window is bound to.
 * **NOTES**
   * Function does not do anything if `pWindow` pointer points to `NULL` or is `NULL` itself; undefined behaviour if pointer points to invalid object or is invalid in general.
 
