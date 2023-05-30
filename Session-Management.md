@@ -1,4 +1,4 @@
-`Render/Session.h` defines types and functions useful for the management of a Dragonfly session. (Handles are defined in `Data.h`)
+Dragonfly has plenty of functions useful for Session initialization and management.
 
 # Macros
 ```c
@@ -67,38 +67,6 @@ Creates a session for the renderer to use to store process-specific information.
   * Vulkan couldn't find the extensions it wants on your machine
 * **PARAMETERS**:
   * `pInfo`: a pointer to the session info (use `NULL` for default values, or omit fields)
-
-### dflWindowBindToSession
-```c
-int dflWindowBindToSession(DflWindow* pWindow, DflSession* pSession);
-```
-Binds an **existing** window to a surface. If the window is already bound, the function will do nothing and exit successfully
-* **RETURNS** an error code:
-  * `DFL_SUCCESS` on success.
-  * `DFL_GENERIC_OOM_ERROR` on out-of-memory error.
-  * `DFL_GENERIC_NULL_POINTER_ERROR` if passed arguments are `NULL`
-  * `DFL_GENERIC_OVERFLOW_ERROR` if you attempt to create more surfaces than the maximum (Currently 64).
-  * `DFL_VULKAN_SURFACE_ERROR`, if Vulkan is unable to create the surface for the window
-* **PARAMETERS**:
-  * `pWindow`: the pointer to the window handle
-  * `pSession`: the pointer to the session handle
-* **NOTES**:
-  * The function will have undefined behaviour if either `pWindow` or `pSession` are invalid pointers or don't point to valid `DflWindow` or `DflSession` objects respectively
-
-### dflWindowInitForSession
-```c
-int dflWindowInitForSession(struct DflWindowInfo* pWindowInfo, DflWindow* pWindow, DflSession* pSession);
-```
-Creates a window and binds it to a surface. 
-* **RETURNS** error code:
-  * `DFL_SUCCESS` on success.
-  * `DFL_GENERIC_NULL_POINTER_ERROR` on passing null `pWindow` pointer.
-  * `DFL_GENERIC_ALREADY_INITIALIZED_ERROR` on passing an already initialized `DflWindow` object.
-  * any error code from [dflSessionBindWindow](#dflSessionBindWindow)
-* **PARAMETERS**
-  * `pWindowInfo`: pointer to information about the window. See [`DflWindowInfo`](https://github.com/xmamalou/dragonfly/wiki/Window-Management#dflwindowinfo) for more information
-  * `pWindow`: pointer to be used to initiate the window. It should **ALWAYS** point to a `NULL` value
-  * `pSession`: pointer to the session the window will be bound to.
 
 ### dflDeviceInitForSession
 ```c
