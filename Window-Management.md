@@ -175,7 +175,7 @@ void dflNameOfFunctionCLBKSet(DflNameOfFunctionCLBK clbk, /* associated handle *
 ```
 The former defines the callback, the latter the function to assign the callback to the appropriate handle. Callbacks are named after the function they are supposed to execute in, and are guaranteed to take all their arguments plus, *maybe*, an `int` value referring to an error code, if such an argument makes sense.
 
-The following (window management)(#Functions) functions support callbacks associated with the [`DflWindow`](#DflWindow) handle:
+The following [window management](#Functions) functions support callbacks associated with the [`DflWindow`](#DflWindow) handle:
 - [`dflWindowReshape`](#dflWindowReshape)
 - [`dflWindowReposition`](#dflWindowReposition)
 - [`dflWindowChangeMode`](#dflWindowChangeMode)
