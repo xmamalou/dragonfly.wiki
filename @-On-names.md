@@ -15,7 +15,7 @@ The rest of a name will be a small phrase describing the function. Exception are
 
 If an object is a callback (pointer to a function that will be called in another function), its name is the name of the function that will call it, plus the suffix `CLBK`.
 
-Some functions may also require a session handle besides another handle. Creation and Destruction functions will imply this by being suffixed with `Init` or `Terminate` respectively. Other functions will suffix phrases like `ToSession` or `ForSession`.
+Some functions may also require multiple handles. The "primary" handle, will be the one whose name will be mentioned after `dfl` and the "secondary" handle will be suffixed as a phrase in the end of the name (ex. `ToSession`, `WithDevice`)
 
 ## Error Codes
 Error codes are all defined as macros, hence they are prefixed with `DFL_`. Everything is in capitals. Every word in an error code is separated with an underscore (`_`). Error codes follow the following pattern:
