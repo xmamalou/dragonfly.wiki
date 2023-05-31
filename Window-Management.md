@@ -181,4 +181,4 @@ The following [window management](#Functions) functions support callbacks associ
 - [`dflWindowChangeMode`](#dflWindowChangeMode)
 - [`dflWindowRename`](#dflWindowRename)
 - [`dflWindowChangeIcon`](#dflWindowChangeIcon)
-- [`dflWindowDestroy`](#dflWindowDestroy)
+- [`dflWindowTerminate`](#dflWindowTerminate)
