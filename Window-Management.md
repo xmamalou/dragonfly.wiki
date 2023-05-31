@@ -108,12 +108,11 @@ Change the title of a window
 void dflWindowChangeIcon(const char* icon, DflWindow* pWindow);
 ```
 Change the icon of a window
-* Doesn't return anything. Doesn't fail, unless:
-  * Passed icon path is invalid. Then, last valid icon is kept.
-  * Passed window handle is invalid.
 * **PARAMETERS**
   * `icon`: the path to the new icon.
   * `pWindow`: pointer to the window to change the icon of.
+* **NOTES**
+  * if `icon` is an invalid path or `NULL`, then old icon is kept.
 
 ## Get & Set
 ### dflWindowRectGet
@@ -164,7 +163,6 @@ bool dflWindowShouldCloseGet(DflWindow window);
 void dflWindowTerminate(DflWindow* pWindow, DflSession* pSession);
 ```
 Destroy a window and its surface and free its resources.
-* Doesn't return anything
 * **PARAMETERS**:
   * `pWindow`: pointer of window to destroy.
   * `pSession`: pointer of session the window is bound to.
