@@ -53,7 +53,7 @@ An opaque handle for a window object.
 ```c
 DflWindow dflWindowInit(struct DflWindowInfo* pWindowInfo, DflSession* pSession);
 ```
-Creates a window and binds it to a surface. 
+Creates a window and binds it to a [session](https://github.com/xmamalou/dragonfly/wiki/Session-Management#dflsession). 
 * **RETURNS** a `DflWindow` object marked with one of the following error codes:
   * `DFL_SUCCESS` on success.
   * `DFL_GENERIC_OVERFLOW_ERROR` if you attempt to create more windows surfaces than the maximum allowed (as defined by `DFL_MAX_WINDOW_COUNT`).
@@ -162,7 +162,7 @@ bool dflWindowShouldCloseGet(DflWindow window);
 ```c
 void dflWindowTerminate(DflWindow* pWindow, DflSession* pSession);
 ```
-Destroy a window and its surface and free its resources.
+Destroy a window, unbound it from a [session](https://github.com/xmamalou/dragonfly/wiki/Session-Management#dflsession) and free its resources.
 * **PARAMETERS**:
   * `pWindow`: pointer of window to destroy.
   * `pSession`: pointer of session the window is bound to.
