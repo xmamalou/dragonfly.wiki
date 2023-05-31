@@ -59,12 +59,14 @@ An opaque handle that represents a logical abstraction over a GPU.
 DflSession dflSessionCreate(struct DflSessionInfo* pInfo);
 ```
 Create a session for the renderer to use to store process-specific information.
-* **RETURNS** a `DflSession` handle, `NULL` if failure. Possible reasons:
-  * Generic out of memory error 
-  * Vulkan couldn't find any layers on your machine (only applicable if `DFL_SESSION_CRITERIA_DO_DEBUG` is enabled)
-  * Vulkan couldn't find the layers it wants on your machine (only applicable if `DFL_SESSION_CRITERIA_DO_DEBUG` is enabled)
-  * Vulkan couldn't initiate the debugging functions (only applicable if `DFL_SESSION_CRITERIA_DO_DEBUG` is enabled)
-  * Vulkan couldn't find the extensions it wants on your machine
+* **RETURNS** a `DflSession` handle that may be marked with one of the following error codes:
+  * `DFL_SUCCESS` on success.
+  * `DFL_GENERIC_OOM_ERROR` on a generic out of memory error 
+  * `DFL_VULKAN_LAYER_ERROR` if:
+    * Vulkan couldn't find any layers on your machine (only applicable if `DFL_SESSION_CRITERIA_DO_DEBUG` is enabled)
+    * Vulkan couldn't find the layers it wants on your machine (only applicable if `DFL_SESSION_CRITERIA_DO_DEBUG` is enabled)
+  * `DFL_VULKAN_DEBUG_ERROR` if Vulkan couldn't initiate the debugging functions (only applicable if `DFL_SESSION_CRITERIA_DO_DEBUG` is enabled)
+  * `DFL_VULKAN_EXTENSION_ERROR` if Vulkan couldn't find the extensions it wants on your machine
 * **PARAMETERS**:
   * `pInfo`: a pointer to the session info (use `NULL` for default values, or omit fields)
 
@@ -106,6 +108,15 @@ Get the status of a session object.
 * **RETURNS** an error code. To see what error code may be returned, check any Dragonfly function that returns a `DflSession` object or otherwise modifies the status of such an object.
 * **PARAMETERS**:
   * `session`: the session to check the status of. 
+
+### dflDeviceErrorGet
+```c
+int dflDeviceErrorGet(DflDevice device);
+```
+Get the status of a device object.
+* **RETURNS** an error code. To see what error code may be returned, check any Dragonfly function that returns a `DflDevice` object or otherwise modifies the status of such an object.
+* **PARAMETERS**:
+  * `device`: the session to check the status of. 
 
 ## Destroy
 ### dflSessionDestroy
