@@ -157,6 +157,15 @@ bool dflWindowShouldCloseGet(DflWindow window);
 * **PARAMETERS**
   * `window`: the window to query.
 
+### dflWindowErrorGet
+```c
+int dflWindowErrorGet(DflWindow window);
+```
+Get the status of a window object.
+* **RETURNS** an error code. To see what error code may be returned, check any Dragonfly function that returns a `DflWindow` object or otherwise modifies the status of such an object.
+* **PARAMETERS**:
+  * `window`: the window to check the status of. 
+
 ## Destroy
 ### dflWindowTerminate
 ```c
