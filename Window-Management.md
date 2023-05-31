@@ -60,8 +60,6 @@ Create an uninitialized window according to some specified values. The window cr
   * GLFW failed to create a window
 * **PARAMETERS**
   * `pInfo`: pointer to information about the window; set to `NULL` for default values; omit fields for default values for these specific fields.
-* **NOTES**
-  * Undefined behaviour if `pInfo` pointer points to invalid object or is invalid in general.
 
 ### dflWindowBindToSession
 ```c
@@ -77,22 +75,18 @@ Binds an **existing** window to a surface. If the window is already bound, the f
 * **PARAMETERS**:
   * `pWindow`: the pointer to the window handle
   * `pSession`: the pointer to the session handle
-* **NOTES**:
-  * The function will have undefined behaviour if either `pWindow` or `pSession` are invalid pointers or don't point to valid `DflWindow` or `DflSession` objects respectively
 
 ### dflWindowInitForSession
 ```c
-int dflWindowInitForSession(struct DflWindowInfo* pWindowInfo, DflWindow* pWindow, DflSession* pSession);
+DflWindow dflWindowInit(struct DflWindowInfo* pWindowInfo, DflSession* pSession);
 ```
 Creates a window and binds it to a surface. 
-* **RETURNS** error code:
+* **RETURNS** a `DflWindow` object marked with one of the following error codes:
   * `DFL_SUCCESS` on success.
-  * `DFL_GENERIC_NULL_POINTER_ERROR` on passing null `pWindow` pointer.
-  * `DFL_GENERIC_ALREADY_INITIALIZED_ERROR` on passing an already initialized `DflWindow` object.
-  * any error code from [dflSessionBindWindow](#dflSessionBindWindow)
+  * `DFL_GENERIC_OVERFLOW_ERROR` if you attempt to create more windows surfaces than the maximum allowed (as defined by `DFL_MAX_WINDOW_COUNT`).
+  * `DFL_VULKAN_SURFACE_ERROR`, if Vulkan is unable to create the surface for the window
 * **PARAMETERS**
-  * `pWindowInfo`: pointer to information about the window. See [`DflWindowInfo`](https://github.com/xmamalou/dragonfly/wiki/Window-Management#dflwindowinfo) for more information
-  * `pWindow`: pointer to be used to initiate the window. It should **ALWAYS** point to a `NULL` value
+  * `pWindowInfo`: pointer to information about the window. See [`DflWindowInfo`](#dflwindowinfo) for more information
   * `pSession`: pointer to the session the window will be bound to.
 
 ## Change
@@ -106,8 +100,6 @@ Reshape the dimensions of the window, its extent or its resolution
   * `rect`: size of new rectangle
   * `type`: how to interpret the rectangle (see [Rectangles](#Rectangles))
   * `pWindow`: pointer to the window to reshape.
-* **NOTES**
-  * Function does not do anything if `pWindow` pointer points to `NULL` or is `NULL` itself; undefined behaviour if pointer points to invalid object or is invalid in general.
 
 ### dflWindowReposition
 ```c
@@ -118,7 +110,6 @@ Reposition the window
   * `pos`: The size of the new window
   * `pWindow`: pointer to the window to reposition. 
 * **NOTES**
-  * Function does not do anything if `pWindow` pointer points to `NULL` or is `NULL` itself; undefined behaviour if pointer points to invalid object or is invalid in general.
   * According to the GLFW documentation, repositioning a visible window with no good reason is bad UX. Thus, avoid using it with no good reason.
 
 ### dflWindowChangeMode
@@ -129,8 +120,6 @@ Change the mode of a window
   * **PARAMETERS**
     * `mode`: a flag for the mode of the window (see [Window Modes](#Window-Modes))
     * `pWindow`: pointer to the window to change the mode of; function does not execute if pointer points to `NULL` or is `NULL` itself; undefined behaviour if pointer points to invalid object or is invalid in general.
-* **NOTES**
-  * Function does not do anything if `pWindow` pointer points to `NULL` or is `NULL` itself; undefined behaviour if pointer points to invalid object or is invalid in general.
 
 ### dflWindowRename
 ```c
@@ -140,8 +129,6 @@ Change the title of a window
 * **PARAMETERS**
   * `name`: the new title of the window.
   * `pWindow`: pointer to the window to rename.
-* **NOTES**
-  * Function does not do anything if `pWindow` pointer points to `NULL` or is `NULL` itself; undefined behaviour if pointer points to invalid object or is invalid in general.
 
 ### dflWindowChangeIcon
 ```c
@@ -154,8 +141,6 @@ Change the icon of a window
 * **PARAMETERS**
   * `icon`: the path to the new icon.
   * `pWindow`: pointer to the window to change the icon of.
-* **NOTES**
-  * Function does not do anything if `pWindow` pointer points to `NULL` or is `NULL` itself; undefined behaviour if pointer points to invalid object or is invalid in general.
 
 ## Get & Set
 ### dflWindowRectGet
@@ -167,8 +152,6 @@ struct DflVec2D dflWindowRectGet(int type, DflWindow window)
 * **PARAMETERS**
   * `type`: what rectangle to get the dimensions of.
   * `window`: the window to get the rectangle of.
-* **NOTES**
-  * Function does not do anything if `window` handle points to `NULL`; undefined behaviour if handle points to invalid object.
 
 ### dflWindowPosGet
 ```c
@@ -178,8 +161,6 @@ struct DflVec2D dflWindowPosGet(DflWindow window);
 * **RETURNS**: a `struct DflVec2D` object. If passed handle is NULL, then the struct will always have values `{ .x = 0, .y = 0}`
 * **PARAMETERS**
   * `window`: the window to get the position of.
-* **NOTES**
-  * Function does not do anything if `window` handle points to `NULL`; undefined behaviour if handle points to invalid object.
 
 ### dflMonitorNumGet (Not implemented yet)
 ```c
@@ -205,28 +186,15 @@ bool dflWindowShouldCloseGet(DflWindow window);
   * `window`: the window to query.
 
 ## Destroy
-### dflWindowDestroy
+### dflWindowTerminate
 ```c
-void dflWindowDestroy(DflWindow* pWindow);
-```
-Destroy an **uninitialized** window and free its resources.
-* Doesn't return anything
-* **PARAMETERS**:
-  * `pWindow`: pointer of window to destroy.
-* **NOTES**
-  * Function does not do anything if `pWindow` pointer points to `NULL` or is `NULL` itself; undefined behaviour if pointer points to invalid object or is invalid in general.
-
-### dflWindowDestroyForSession
-```c
-void dflWindowDestroyForSession(DflWindow* pWindow, DflSession* pSession);
+void dflWindowTerminate(DflWindow* pWindow, DflSession* pSession);
 ```
 Destroy a window and its surface and free its resources.
 * Doesn't return anything
 * **PARAMETERS**:
   * `pWindow`: pointer of window to destroy.
   * `pSession`: pointer of session the window is bound to.
-* **NOTES**
-  * Function does not do anything if `pWindow` pointer points to `NULL` or is `NULL` itself; undefined behaviour if pointer points to invalid object or is invalid in general.
 
 # Callbacks
 Dragonfly supports the usage of callbacks to get notified or extend the functionality of some functions. There are two constructs associated with those:
