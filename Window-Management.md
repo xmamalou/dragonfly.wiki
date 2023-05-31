@@ -49,22 +49,7 @@ An opaque handle for a window object.
 
 # Functions
 ## Initialize
-### dflWindowBindToSession
-```c
-int dflWindowBindToSession(DflWindow* pWindow, DflSession* pSession);
-```
-Binds an **existing** window to a surface. If the window is already bound, the function will do nothing and exit successfully
-* **RETURNS** an error code:
-  * `DFL_SUCCESS` on success.
-  * `DFL_GENERIC_OOM_ERROR` on out-of-memory error.
-  * `DFL_GENERIC_NULL_POINTER_ERROR` if passed arguments are `NULL`
-  * `DFL_GENERIC_OVERFLOW_ERROR` if you attempt to create more surfaces than the maximum (Currently 64).
-  * `DFL_VULKAN_SURFACE_ERROR`, if Vulkan is unable to create the surface for the window
-* **PARAMETERS**:
-  * `pWindow`: the pointer to the window handle
-  * `pSession`: the pointer to the session handle
-
-### dflWindowInitForSession
+### dflWindowInit
 ```c
 DflWindow dflWindowInit(struct DflWindowInfo* pWindowInfo, DflSession* pSession);
 ```
