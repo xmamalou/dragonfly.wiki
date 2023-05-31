@@ -1,0 +1,33 @@
+This page is dedicated to explaining the naming schemes that Dragonfly uses for the objects it defines. Much of it is inspired from libraries like Vulkan and GLFW. 
+
+Every Dragonfly object is prefixed with `dfl` in some form dependent on what it is:
+* **MACROS** get prefixed with `DFL_`
+* **STRUCTS** and **HANDLES** get prefixed with `Dfl`
+* **FUNCTIONS** get prefixed with `dfl`
+* **INTERNAL FUNCTIONS** get prefixed with `_dfl`
+
+## Functions
+Every function that requires a specific handle will have it **right** after the `dfl` suffix. Thus
+* `dflWindow*` functions require a window handle
+* `dflSession*` functions require a session handle etc.
+
+The rest of a name will be a small phrase describing the function. Exception are Getters and Setters, which will describe the nature of the object they Get or Set, and then are suffixed with `Get` or `Set`.
+
+If an object is a callback (pointer to a function that will be called in another function), its name is the name of the function that will call it, plus the suffix `CLBK`.
+
+Some functions may also require a session handle besides another handle. Creation and Destruction functions will imply this by being suffixed with `Init` or `Terminate` respectively. Other functions will suffix phrases like `ToSession` or `ForSession`.
+
+## Error Codes
+**ERROR CODES** are all defined as macros, hence they are prefixed with `DFL_`. Everything is in capitals. Every word in an error code is separated with an underscore (`_`). Error codes follow the following pattern:
+
+```c
+#define DFL_SCOPE_DESCRIPTION_ERROR /* negative number in hexadecimal */
+```
+
+There is also a success code defined as such:
+```c
+#define DFL_SUCCESS 0 
+```
+
+* **SCOPE** tells what specific area the error may concern. Examples: `GENERIC`, for general errors, `VULKAN`, for Vulkan related errors
+* **DESCRIPTION** describes in a few words the nature of the error. Examples: `OOM` refers to out of memory errors while `SURFACE` for a `DFL_VULKAN_*` error refers to an issue concerning Vulkan surfaces. It's not necessary that it will be one word. Example `DFL_GENERIC_ILLEGAL_ACTION_ERROR`.
