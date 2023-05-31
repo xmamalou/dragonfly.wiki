@@ -18,7 +18,7 @@ If an object is a callback (pointer to a function that will be called in another
 Some functions may also require a session handle besides another handle. Creation and Destruction functions will imply this by being suffixed with `Init` or `Terminate` respectively. Other functions will suffix phrases like `ToSession` or `ForSession`.
 
 ## Error Codes
-**ERROR CODES** are all defined as macros, hence they are prefixed with `DFL_`. Everything is in capitals. Every word in an error code is separated with an underscore (`_`). Error codes follow the following pattern:
+Error codes are all defined as macros, hence they are prefixed with `DFL_`. Everything is in capitals. Every word in an error code is separated with an underscore (`_`). Error codes follow the following pattern:
 
 ```c
 #define DFL_SCOPE_DESCRIPTION_ERROR /* negative number in hexadecimal */
