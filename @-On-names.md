@@ -29,5 +29,5 @@ There is also a success code defined as such:
 #define DFL_SUCCESS 0 
 ```
 
-* **SCOPE** tells what specific area the error may concern. Examples: `GENERIC`, for general errors, `VULKAN`, for Vulkan related errors
+* **SCOPE** tells what specific area the error may concern. Examples: `GENERIC`, for general errors, `VULKAN`, for Vulkan related errors. It's always one word.
 * **DESCRIPTION** describes in a few words the nature of the error. Examples: `OOM` refers to out of memory errors while `SURFACE` for a `DFL_VULKAN_*` error refers to an issue concerning Vulkan surfaces. It's not necessary that it will be one word. Example `DFL_GENERIC_ILLEGAL_ACTION_ERROR`.
