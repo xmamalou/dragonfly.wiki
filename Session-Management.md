@@ -58,7 +58,7 @@ An opaque handle that represents a logical abstraction over a GPU.
 ```c
 DflSession dflSessionCreate(struct DflSessionInfo* pInfo);
 ```
-Creates a session for the renderer to use to store process-specific information.
+Create a session for the renderer to use to store process-specific information.
 * **RETURNS** a `DflSession` handle, `NULL` if failure. Possible reasons:
   * Generic out of memory error 
   * Vulkan couldn't find any layers on your machine (only applicable if `DFL_SESSION_CRITERIA_DO_DEBUG` is enabled)
@@ -68,12 +68,12 @@ Creates a session for the renderer to use to store process-specific information.
 * **PARAMETERS**:
   * `pInfo`: a pointer to the session info (use `NULL` for default values, or omit fields)
 
-### dflDeviceInitForSession
+### dflDeviceInit
 ```c
-int dflDeviceInitForSession(int GPUCriteria, int choice, DflDevice* pDevices, DflSession* pSession);
+DflDevice dflDeviceInit(int GPUCriteria, int choice, DflDevice* pDevices, DflSession* pSession);
 ```
-Initialized a device to be used by Dragonfly.
-* **RETURNS** an error code:
+Initialize a device to be used by Dragonfly.
+* **RETURNS** a `DflDevice` object that may be marked with the following error codes:
   * `DFL_SUCCESS` on success.
   * `DFL_GENERIC_NULL_POINTER_ERROR` on `pDevices` being a `NULL` pointer.
   * `DFL_GENERIC_OUT_OF_BOUNDS_ERROR` on `choice` being out of bounds (equal or greater than the number of available devices on the system).
@@ -90,16 +90,22 @@ Initialized a device to be used by Dragonfly.
 ```c
 DflDevice* dflSessionDevicesGet(int* pCount, DflSession* pSession);
 ```
-Gets all available devices in the system. Passes count of devices in system into `pCount`
+Get all available devices in the system. Passes count of devices in system into `pCount`
 * **RETURNS**: an array of `DflDevice` handles. `NULL` if failure. Possible reasons:
   * Generic out of memory error.
-  * No devices (that support Vulkan) were found in the system.
-  * No devices have queues in them that Vulkan can use.
+  * Any device that the system may have is incompatible with Vulkan or may miss all the required queues for Dragonfly to function properly.
 * **PARAMETERS**
   * `pCount`: pointer to amount of devices in the system. Is overwritten every time it's passed to the function.
   * `pSession`: pointer to the session to use. If Session has no associated surfaces with it, Dragonfly assumes that the user will not use onscreen rendering.
-* **NOTES**:
-  * Currently, this function doesn't do any checks on whether the devices have the necessary queue types (graphics, present, compute, tranfer), only that the device has queues. This will change in the future
+
+### dflSessionErrorGet
+```c
+int dflSessionErrorGet(DflSession session);
+```
+Get the status of a session object.
+* **RETURNS** an error code. To see what error code may be returned, check any Dragonfly function that returns a `DflSession` object or otherwise modifies the status of such an object.
+* **PARAMETERS**:
+  * `session`: the session to check the status of. 
 
 ## Destroy
 ### dflSessionDestroy
@@ -111,15 +117,12 @@ Destroy the session and free its resources.
 * **PARAMETERS**:
   * `pSession`: pointer to the session to destroy.
 
-### dflDeviceDestroy
+### dflDeviceTerminate
 ```c
-void dflDeviceDestroy(int choice, DflDevice* pDevices, DflSession* pSession);
+void dflDeviceTerminate(DflDevice* pDevice, DflSession* pSession);
 ```
 Destroy a device and free its resoures.
 * Doesn't return anything. 
 * **PARAMETERS**:
-  * `choice`: device to destroy.
-  * `pDevices`: array to devices.
+  * `pDevice`: pointer to the device to destroy.
   * `pSession`: pointer to session device is bound to.
-* **NOTES**:
-  * `dflDeviceDestroy` will silently "fail" if `choice` is either negative or out of bounds. Make sure that none of those two things happen.
