@@ -77,9 +77,7 @@ DflDevice dflDeviceInit(int GPUCriteria, int choice, DflDevice* pDevices, DflSes
 Initialize a device to be used by Dragonfly.
 * **RETURNS** a `DflDevice` object that may be marked with the following error codes:
   * `DFL_SUCCESS` on success.
-  * `DFL_GENERIC_NULL_POINTER_ERROR` on `pDevices` being a `NULL` pointer.
   * `DFL_GENERIC_OUT_OF_BOUNDS_ERROR` on `choice` being out of bounds (equal or greater than the number of available devices on the system).
-  * `DFL_GENERIC_ALREADY_INITIALIZED_ERROR` on device pointed to by `choice` in `pDevices` being already initialized.
   * `DFL_VULKAN_DEVICE_ERROR` on failure to create device. If this error is given, then that means that the desired device lacks the extensions required.
 * **PARAMETERS**:
   * `GPUCriteria`: criteria for how the GPU is to be used
@@ -116,7 +114,7 @@ int dflDeviceErrorGet(DflDevice device);
 Get the status of a device object.
 * **RETURNS** an error code. To see what error code may be returned, check any Dragonfly function that returns a `DflDevice` object or otherwise modifies the status of such an object.
 * **PARAMETERS**:
-  * `device`: the session to check the status of. 
+  * `device`: the session to check the status of.
 
 ## Destroy
 ### dflSessionDestroy
