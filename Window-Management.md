@@ -15,6 +15,23 @@ These macros refer to various interpretations for a 2D rectangle-like object, wi
 #define DFL_RESOLUTION 2 // Interpret rectangle as image resolution [currently not implemented]
 ```
 
+### Win32 Attributes
+These macros define some attributes for modifying windows on Windows 
+```c
+#define DFL_WINDOW_WIN32_FULL_WINDOW_AVAILABLE 0 // Extend client area to cover title bar [bool as value]
+#define DFL_WINDOW_WIN32_DARK_MODE 1 // Enable dark mode title bar (Windows 11 only) [bool as value]
+#define DFL_WINDOW_WIN32_BORDER_COLOUR 2 // Change the colour of the window's border [hex colour code as value]
+#define DFL_WINDOW_WIN32_TITLE_BAR_COLOUR 3 // Change the colour of the title bar [hex colour code as value]
+#define DFL_WINDOW_WIN32_TITLE_TEXT_COLOUR 4 // Change the colour of the title text [hex colour code as value]
+#define DFL_WINDOW_WIN32_ROUND_CORNERS 5 // Modify rounded corners of window (Windows 11 only) [see below for values]
+```
+For the rounded window attribute, the values are the following:
+```c
+#define DFL_WINDOW_CORNER_NORMAL 0 // Normal behaviour of rounded corners in Windows 11
+#define DFL_WINDOW_CORNER_SHARP 1 // More subtly rounded corners
+#define DFL_WINDOW_CORNER_SMALL_ROUND 3 // Completely sharp corners 
+```
+
 # Types
 ### DflWindowInfo
 ```c
@@ -56,7 +73,6 @@ DflWindow dflWindowInit(struct DflWindowInfo* pWindowInfo, DflSession* pSession)
 Creates a window and binds it to a [session](https://github.com/xmamalou/dragonfly/wiki/Session-Management#dflsession). 
 * **RETURNS** a `DflWindow` object marked with one of the following error codes:
   * `DFL_SUCCESS` on success.
-  * `DFL_GENERIC_OVERFLOW_ERROR` if you attempt to create more windows surfaces than the maximum allowed (as defined by `DFL_MAX_WINDOW_COUNT`).
   * `DFL_VULKAN_SURFACE_ERROR`, if Vulkan is unable to create the surface for the window
 * **PARAMETERS**
   * `pWindowInfo`: pointer to information about the window. See [`DflWindowInfo`](#dflwindowinfo) for more information
@@ -92,7 +108,7 @@ void dflWindowChangeMode(int mode, DflWindow* pWindow);
 Change the mode of a window
   * **PARAMETERS**
     * `mode`: a flag for the mode of the window (see [Window Modes](#Window-Modes))
-    * `pWindow`: pointer to the window to change the mode of; function does not execute if pointer points to `NULL` or is `NULL` itself; undefined behaviour if pointer points to invalid object or is invalid in general.
+    * `pWindow`: pointer to the window to change the mode of.
 
 ### dflWindowRename
 ```c
@@ -114,13 +130,13 @@ Change the icon of a window
 * **NOTES**
   * if `icon` is an invalid path or `NULL`, then old icon is kept.
 
-## Get & Set
+## Get
 ### dflWindowRectGet
 ```c
 struct DflVec2D dflWindowRectGet(int type, DflWindow window)
 ```
 **Get** the specified rectangle of a window.
-* **RETURNS**: a `struct DflVec2D` object. If passed handle is NULL, then the struct will always have values `{ .x = 0, .y = 0}`
+* **RETURNS**: a `struct DflVec2D` object.
 * **PARAMETERS**
   * `type`: what rectangle to get the dimensions of.
   * `window`: the window to get the rectangle of.
@@ -130,11 +146,11 @@ struct DflVec2D dflWindowRectGet(int type, DflWindow window)
 struct DflVec2D dflWindowPosGet(DflWindow window);
 ```
 **Get** the position of a window.
-* **RETURNS**: a `struct DflVec2D` object. If passed handle is NULL, then the struct will always have values `{ .x = 0, .y = 0}`
+* **RETURNS**: a `struct DflVec2D` object.
 * **PARAMETERS**
   * `window`: the window to get the position of.
 
-### dflMonitorNumGet (Not implemented yet)
+### dflMonitorNumGet (Not implemented yet - may be moved out of this section)
 ```c
 int dflMonitorNumGet();
 ```
@@ -165,6 +181,19 @@ Get the status of a window object.
 * **RETURNS** an error code. To see what error code may be returned, check any Dragonfly function that returns a `DflWindow` object or otherwise modifies the status of such an object.
 * **PARAMETERS**:
   * `window`: the window to check the status of. 
+
+## Set 
+### dflWindowWin32AttributeSet
+```c
+void dflWindowWin32AttributeSet(int attrib, int value, DflWindow* pWindow);
+```
+Set an attribute of a Win32 window.
+* Doesn't return anything, even on failure. However, it does store `HRESULT` error code that `DwmSetWindowAttribute` or `DwmExtendFrameIntoClientArea` may report in the window's error status field.
+* **PARAMETERS**:
+  * `attrib`: the attribute to set (see [Win32 Attributes](#Win32-Attributes)
+  * `value`: value for the attribute.
+  * `pWindow`: pointer to the window to modify the attribute of.
+* **NOTES**: If you want to create your own titlebar, but keep the window decorations of DWM, use this function, instead of setting the [`DFL_BORDERLESS`](#Window-modes) property when using [`dflWindowInit`](#dflWindowInit) or [`dflWindowChangeMode`](#dflWindowChangeMode).
 
 ## Destroy
 ### dflWindowTerminate
