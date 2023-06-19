@@ -157,7 +157,7 @@ int dflMonitorNumGet();
 **Get** the number of monitors a machine is connected to.
 * **RETURNS**: an `int` that specifies the amount of monitors connected to a computer.
 
-### dflPrimaryMonitorPosGet
+### dflPrimaryMonitorPosGet (may be moved out of this section)
 ```c
 struct DflVec2D dflPrimaryMonitorPosGet();
 ```
@@ -188,9 +188,9 @@ Get the status of a window object.
 void dflWindowWin32AttributeSet(int attrib, int value, DflWindow* pWindow);
 ```
 Set an attribute of a Win32 window.
-* Doesn't return anything, even on failure. However, it does store `HRESULT` error code that `DwmSetWindowAttribute` or `DwmExtendFrameIntoClientArea` may report in the window's error status field.
+* Doesn't return anything, even on failure. However, it does store the `HRESULT` error code that `DwmSetWindowAttribute` or `DwmExtendFrameIntoClientArea` may report in the window's error status field.
 * **PARAMETERS**:
-  * `attrib`: the attribute to set (see [Win32 Attributes](#Win32-Attributes)
+  * `attrib`: the attribute to set (see [Win32 Attributes](#Win32-Attributes))
   * `value`: value for the attribute.
   * `pWindow`: pointer to the window to modify the attribute of.
 * **NOTES**: If you want to create your own titlebar, but keep the window decorations of DWM, use this function, instead of setting the [`DFL_BORDERLESS`](#Window-modes) property when using [`dflWindowInit`](#dflWindowInit) or [`dflWindowChangeMode`](#dflWindowChangeMode).
