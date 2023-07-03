@@ -12,7 +12,6 @@ These macros refer to various interpretations for a 2D rectangle-like object, wi
 ```c
 #define DFL_DIMENSIONS 0 // Interpret rectangle as window dimensions
 #define DFL_VIEWPORT 1 // Interpret rectangle as swapchain extent [currently not implemented]
-#define DFL_RESOLUTION 2 // Interpret rectangle as image resolution [currently not implemented]
 ```
 
 ### Win32 Attributes
@@ -51,7 +50,6 @@ struct DflWindowInfo {
 Window related information
 * `dim`: window dimensions
 * `view`: extent of the window to be used
-* `res`: resolution of images presented to window
 * `name`: name of the window 
 * `icon`: **path** to the window icon
 * `mode`: mode for the window (see section [Window Modes](#Window-Modes))
@@ -85,10 +83,12 @@ void dflWindowBindToDevice(DflWindow hWindow, DflDevice hDevice);
 Creates a swapchain for a window, making it almost ready for presenting to it.
 * Doesn't return anything, but `hWindow` is marked with the appropriate error code. Possible error codes:
   * `DFL_SUCCESS` on success.
+  * `DFL_VULKAN_SURFACE_NO_FORMATS_ERROR`, if Vulkan couldn't find any formats on the device.
   * `DFL_VULKAN_SURFACE_NO_SWAPCHAIN_ERROR`, if Vulkan was unable to create a swapchain.
 * **PARAMETERS**
   * `hWindow`: handle of the Window to bind
-  * `hDevice`: handle of the Device to bind the Window to 
+  * `hDevice`: handle of the Device to bind the Window to.
+* **NOTES**: If Dragonfly cannot find the specified image format in [`struct DflWindowInfo`](#DflWindowInfo), it picks the first format it can find
 
 ## Change
 
