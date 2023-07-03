@@ -38,10 +38,10 @@ For the rounded window attribute, the values are the following:
 struct DflWindowInfo { 
   struct DflVec2D dim;
   struct DflVec2D view;
-  struct DflVec2D res;
 
   char name[DFL_MAX_CHAR_COUNT];
-  char icon[DFL_MAX_CHAR_COUNT];
+  
+  DflImage icon;
 
   int mode;
   int rate;
@@ -68,7 +68,7 @@ An opaque handle for a window object.
 ## Initialize
 ### dflWindowInit
 ```c
-DflWindow dflWindowInit(struct DflWindowInfo* pWindowInfo, DflSession* pSession);
+DflWindow dflWindowInit(struct DflWindowInfo* pWindowInfo, DflSession hSession);
 ```
 Creates a window and binds it to a [session](https://github.com/xmamalou/dragonfly/wiki/Session-Management#dflsession). 
 * **RETURNS** a `DflWindow` object marked with one of the following error codes:
@@ -76,7 +76,19 @@ Creates a window and binds it to a [session](https://github.com/xmamalou/dragonf
   * `DFL_VULKAN_SURFACE_ERROR`, if Vulkan is unable to create the surface for the window
 * **PARAMETERS**
   * `pWindowInfo`: pointer to information about the window. See [`DflWindowInfo`](#dflwindowinfo) for more information
-  * `pSession`: pointer to the session the window will be bound to.
+  * `hSession`: handle of the session the window will be bound to.
+
+### dflWindowBindToDevice
+```c
+void dflWindowBindToDevice(DflWindow hWindow, DflDevice hDevice); 
+```
+Creates a swapchain for a window, making it almost ready for presenting to it.
+* Doesn't return anything, but `hWindow` is marked with the appropriate error code. Possible error codes:
+  * `DFL_SUCCESS` on success.
+  * `DFL_VULKAN_SURFACE_NO_SWAPCHAIN_ERROR`, if Vulkan was unable to create a swapchain.
+* **PARAMETERS**
+  * `hWindow`: handle of the Window to bind
+  * `hDevice`: handle of the Device to bind the Window to 
 
 ## Change
 
@@ -92,118 +104,103 @@ Reshape the dimensions of the window, its extent or its resolution
 
 ### dflWindowReposition
 ```c
-void dflWindowReposition(struct DflVec2D pos, DflWindow* pWindow);
+void dflWindowReposition(struct DflVec2D pos, DflWindow hWindow);
 ```
 Reposition the window
 * **PARAMETERS**
   * `pos`: The size of the new window
-  * `pWindow`: pointer to the window to reposition. 
+  * `hWindow`: handle of the window to reposition. 
 * **NOTES**
   * According to the GLFW documentation, repositioning a visible window with no good reason is bad UX. Thus, avoid using it with no good reason.
 
 ### dflWindowChangeMode
 ```c
-void dflWindowChangeMode(int mode, DflWindow* pWindow);
+void dflWindowChangeMode(int mode, DflWindow hWindow);
 ``` 
 Change the mode of a window
   * **PARAMETERS**
     * `mode`: a flag for the mode of the window (see [Window Modes](#Window-Modes))
-    * `pWindow`: pointer to the window to change the mode of.
+    * `hWindow`: handle of the window to change the mode of.
 
 ### dflWindowRename
 ```c
-void dflWindowRename(const char* name, DflWindow* pWindow);
+void dflWindowRename(const char* name, DflWindow hWindow);
 ``` 
 Change the title of a window
 * **PARAMETERS**
   * `name`: the new title of the window.
-  * `pWindow`: pointer to the window to rename.
+  * `hWindow`: handle of the window to rename.
 
 ### dflWindowChangeIcon
 ```c
-void dflWindowChangeIcon(const char* icon, DflWindow* pWindow);
+void dflWindowChangeIcon(const char* icon, DflWindow hWindow);
 ```
 Change the icon of a window
 * **PARAMETERS**
   * `icon`: the path to the new icon.
-  * `pWindow`: pointer to the window to change the icon of.
+  * `hWindow`: handle of the window to change the icon of.
 * **NOTES**
-  * if `icon` is an invalid path or `NULL`, then old icon is kept.
+  * if `icon` is an invalid path or `NULL`, then the old icon is kept.
 
 ## Get
 ### dflWindowRectGet
 ```c
-struct DflVec2D dflWindowRectGet(int type, DflWindow window)
+struct DflVec2D dflWindowRectGet(int type, DflWindow hWindow)
 ```
 **Get** the specified rectangle of a window.
 * **RETURNS**: a `struct DflVec2D` object.
 * **PARAMETERS**
   * `type`: what rectangle to get the dimensions of.
-  * `window`: the window to get the rectangle of.
+  * `hWindow`: handle of the window to get the rectangle of.
 
 ### dflWindowPosGet
 ```c
-struct DflVec2D dflWindowPosGet(DflWindow window);
+struct DflVec2D dflWindowPosGet(DflWindow hWindow);
 ```
 **Get** the position of a window.
 * **RETURNS**: a `struct DflVec2D` object.
 * **PARAMETERS**
-  * `window`: the window to get the position of.
-
-### dflMonitorNumGet (Not implemented yet - may be moved out of this section)
-```c
-int dflMonitorNumGet();
-```
-**Get** the number of monitors a machine is connected to.
-* **RETURNS**: an `int` that specifies the amount of monitors connected to a computer.
-
-### dflPrimaryMonitorPosGet (may be moved out of this section)
-```c
-struct DflVec2D dflPrimaryMonitorPosGet();
-```
-**Get** the position of the primary monitor in terms of the virtual screen space.
-* **RETURNS**: a `struct DflVec2D` object that contains the coordinates of the primary monitor.
+  * `hWindow`: handle of the window to get the position of.
 
 ### dflWindowShouldCloseGet
 ```c
-bool dflWindowShouldCloseGet(DflWindow window);
+bool dflWindowShouldCloseGet(DflWindow hWindow);
 ```
 **Get** whether the user has set off an event to close the window
 * **RETURNS**: a `bool` that is `true` if the window is set to close. `false` otherwise.
 * **PARAMETERS**
-  * `window`: the window to query.
+  * `hWindow`: handle of the window to query.
 
 ### dflWindowErrorGet
 ```c
-int dflWindowErrorGet(DflWindow window);
+int dflWindowErrorGet(DflWindow hWindow);
 ```
 Get the status of a window object.
 * **RETURNS** an error code. To see what error code may be returned, check any Dragonfly function that returns a `DflWindow` object or otherwise modifies the status of such an object.
 * **PARAMETERS**:
-  * `window`: the window to check the status of. 
+  * `hWindow`: handle of the window to check the status of. 
 
 ## Set 
 ### dflWindowWin32AttributeSet
 ```c
-void dflWindowWin32AttributeSet(int attrib, int value, DflWindow* pWindow);
+void dflWindowWin32AttributeSet(int attrib, int value, DflWindow hWindow);
 ```
 Set an attribute of a Win32 window.
 * Doesn't return anything, even on failure. However, it does store the `HRESULT` error code that `DwmSetWindowAttribute` or `DwmExtendFrameIntoClientArea` may report in the window's error status field.
 * **PARAMETERS**:
   * `attrib`: the attribute to set (see [Win32 Attributes](#Win32-Attributes))
   * `value`: value for the attribute.
-  * `pWindow`: pointer to the window to modify the attribute of.
+  * `hWindow`: handle of the window to modify the attribute of.
 * **NOTES**: If you want to create your own titlebar, but keep the window decorations of DWM, use this function, instead of setting the [`DFL_BORDERLESS`](#Window-modes) property when using [`dflWindowInit`](#dflWindowInit) or [`dflWindowChangeMode`](#dflWindowChangeMode).
 
 ## Destroy
 ### dflWindowTerminate
 ```c
-void dflWindowTerminate(DflWindow* pWindow, DflSession* pSession);
+void dflWindowTerminate(DflWindow hWindow);
 ```
-Destroy a window, unbound it from a [session](https://github.com/xmamalou/dragonfly/wiki/Session-Management#dflsession) and free its resources.
+Destroy a window, unbound it from its [session](https://github.com/xmamalou/dragonfly/wiki/Session-Management#dflsession) and free its resources.
 * **PARAMETERS**:
-  * `pWindow`: pointer of window to destroy.
-  * `pSession`: pointer of session the window is bound to.
+  * `hWindow`: handle of the window to destroy.
 
 # Callbacks
 Dragonfly supports the usage of callbacks to get notified or extend the functionality of some functions. There are two constructs associated with those:
