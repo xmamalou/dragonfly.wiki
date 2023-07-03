@@ -94,6 +94,8 @@ Creates a window and binds it to a [session](https://github.com/xmamalou/dragonf
 * **PARAMETERS**
   * `pWindowInfo`: pointer to information about the window. See [`DflWindowInfo`](#dflwindowinfo) for more information
   * `hSession`: handle of the session the window will be bound to.
+* **NOTES**
+  * You can only create **64** windows per session.
 
 ### dflWindowBindToDevice
 ```c
