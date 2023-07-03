@@ -34,11 +34,9 @@ There is also a success code defined as such:
 * **DESCRIPTION** describes in a few words the nature of the error. Examples: `OOM` refers to out of memory errors while `SURFACE` for a `DFL_VULKAN_*` error refers to an issue concerning Vulkan surfaces. It's not necessary that it will be one word. Example `DFL_GENERIC_ILLEGAL_ACTION_ERROR`.
 
 Error codes are always negative. They are represented by a 2-byte number in hexadecimal:
-$$
-0 x A B C D
-    ^ ^ ^ ^
-    | | | |
-    | | C and D refer to a single **DESCRIPTION**. A single **SUBSCOPE** can have up to 255 different errors related to it
-    | B refers to a single **SUBSCOPE**. There can be 16 different subscopes per **SCOPE**
-    A refers to a single **SCOPE**. It's unlikely that Dragonfly will need more than 16.
-$$
+- 0 x A B C D
+    - ^ ^ ^ ^
+    - | | | |
+    - | | C and D refer to a single **DESCRIPTION**. A single **SUBSCOPE** can have up to 255 different errors related to it
+    - | B refers to a single **SUBSCOPE**. There can be 16 different subscopes per **SCOPE**
+    - A refers to a single **SCOPE**. It's unlikely that Dragonfly will need more than 16.
