@@ -51,7 +51,7 @@ Window related information
 * `dim`: window dimensions
 * `view`: extent of the window to be used
 * `name`: name of the window 
-* `icon`: **path** to the window icon
+* `icon`: the window icon
 * `mode`: mode for the window (see section [Window Modes](#Window-Modes))
 * `rate`: framerate
 * `pos`: position of the window relative to the screen
