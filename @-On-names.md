@@ -31,7 +31,7 @@ There is also a success code defined as such:
 
 * **SCOPE** tells what specific area the error may concern. Examples: `GENERIC`, for general errors, `VULKAN`, for Vulkan related errors. It's always one word.
 * **SUBSCOPE** is like **SCOPE** but even more specific.
-* **DESCRIPTION** describes in a few words the nature of the error. Examples: `OOM` refers to out of memory errors while `SURFACE` for a `DFL_VULKAN_*` error refers to an issue concerning Vulkan surfaces. It's not necessary that it will be one word. Example `DFL_GENERIC_ILLEGAL_ACTION_ERROR`.
+* **DESCRIPTION** describes in a few words the nature of the error. Examples: `OOM` refers to out of memory errors while `SURFACE` for a `DFL_VULKAN_*` error refers to an issue concerning Vulkan surfaces. It's not necessary that it will be one word. It's also not necessary that it will be present.
 
 Error codes are always negative. They are represented by a 2-byte number in hexadecimal:
 `-0xABCD`
