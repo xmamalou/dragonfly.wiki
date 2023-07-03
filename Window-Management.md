@@ -14,6 +14,17 @@ These macros refer to various interpretations for a 2D rectangle-like object, wi
 #define DFL_VIEWPORT 1 // Interpret rectangle as swapchain extent [currently not implemented]
 ```
 
+### Formats
+Image formats for the window
+```c
+#define DFL_WINDOW_FORMAT_R8G8B8A8_UNORM 44 // 24-bit depth
+#define DFL_WINDOW_FORMAT_R8G8B8A8_SRGB 50 // 24-bit depth, SRGB colour
+#define DFL_WINDOW_FORMAT_R16G16B16A16_UNORM 88 // 48-bit depth
+#define DFL_WINDOW_FOMRAT_R16G16B16A16_SFLOAT 97 // 48-bit depth, SRGB colour
+```
+**NOTES**
+  * The formats are defined according to the Vulkan formats
+
 ### Win32 Attributes
 These macros define some attributes for modifying windows on Windows 
 ```c
@@ -44,7 +55,12 @@ struct DflWindowInfo {
 
   int mode;
   int rate;
+  bool vsync;
+
   struct DflVec2D pos;
+
+  int colorFormats;
+  int layers;
 };
 ```
 Window related information
@@ -54,7 +70,10 @@ Window related information
 * `icon`: the window icon
 * `mode`: mode for the window (see section [Window Modes](#Window-Modes))
 * `rate`: framerate
+* `vsync`: whether to enable vsync (overrides `rate`)
 * `pos`: position of the window relative to the screen
+* `colorFormats`: what colour format to use, from [Formats](#Formats)
+* `layers`: how many layers should the window's image have. This is useful for VR and 3D applications.
 
 ### DflWindow
 ```c
