@@ -88,7 +88,8 @@ Creates a swapchain for a window, making it almost ready for presenting to it.
 * **PARAMETERS**
   * `hWindow`: handle of the Window to bind
   * `hDevice`: handle of the Device to bind the Window to.
-* **NOTES**: If Dragonfly cannot find the specified image format in [`struct DflWindowInfo`](#DflWindowInfo), it picks the first format it can find
+* **NOTES** 
+  * If Dragonfly cannot find the specified image format in [`struct DflWindowInfo`](#DflWindowInfo), it picks the first format it can find
 
 ## Change
 
