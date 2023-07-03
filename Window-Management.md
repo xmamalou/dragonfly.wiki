@@ -222,6 +222,16 @@ Destroy a window, unbound it from its [session](https://github.com/xmamalou/drag
 * **PARAMETERS**:
   * `hWindow`: handle of the window to destroy.
 
+### dflWindowUnbindFromDevice
+```c
+void dflWindowUnbindFromDevice(DflWindow hWindow, DflDevice hDevice); 
+```
+Destroy and free resources related to the swapchain of a window bound to a device.
+* Doesn't return anything.
+* **PARAMETERS**
+  * `hWindow`: handle of the Window to bind
+  * `hDevice`: handle of the Device to bind the Window to.
+
 # Callbacks
 Dragonfly supports the usage of callbacks to get notified or extend the functionality of some functions. There are two constructs associated with those:
 ```c
