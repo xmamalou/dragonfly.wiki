@@ -114,13 +114,13 @@ Creates a swapchain for a window, making it almost ready for presenting to it.
 
 ### dflWindowReshape
 ```c 
-void dflWindowReshape(int type, struct DflVec2D rect, DflWindow* pWindow);
+void dflWindowReshape(int type, struct DflVec2D rect, DflWindow hWindow);
 ``` 
 Reshape the dimensions of the window, its extent or its resolution
 * **PARAMETERS**
   * `rect`: size of new rectangle
   * `type`: how to interpret the rectangle (see [Rectangles](#Rectangles))
-  * `pWindow`: pointer to the window to reshape.
+  * `hWindow`: handle of the window to reshape.
 
 ### dflWindowReposition
 ```c
