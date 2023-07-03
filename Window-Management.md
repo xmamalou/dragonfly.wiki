@@ -153,14 +153,14 @@ Change the title of a window
 
 ### dflWindowChangeIcon
 ```c
-void dflWindowChangeIcon(const char* icon, DflWindow hWindow);
+void dflWindowChangeIcon(DflImage icon, DflWindow hWindow);
 ```
 Change the icon of a window
 * **PARAMETERS**
-  * `icon`: the path to the new icon.
+  * `icon`: the new icon
   * `hWindow`: handle of the window to change the icon of.
 * **NOTES**
-  * if `icon` is an invalid path or `NULL`, then the old icon is kept.
+  * if `icon` references an invalid path or `NULL`, then the old icon is kept.
 
 ## Get
 ### dflWindowRectGet
