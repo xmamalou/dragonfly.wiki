@@ -19,8 +19,8 @@ Some functions may also require multiple handles. The "primary" handle, will be 
 
 ## Arguments and Struct Fields
 The following are true only for those functions and structs exposed in `Dragonfly.h`
-- When an argument/field is a handle, its name is prefixed with `h`.
-- When an argument/field is a pointer to *anything* its prefixed with `p`. If it's a pointer to a handle, it will be prefixed with `ph`.
+- When an argument/field is a handle, its name is prefixed with `h-`.
+- When an argument/field is a pointer to *anything* its prefixed with `p-`. If it's a pointer to a handle, it will be prefixed with `h-` right after the `p-` prefix (so `ph-`).
 - When an argument/field is a type that is neither a handle nor a type, it won't be prefixed with anything.
 
 ## Error Codes
