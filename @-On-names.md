@@ -17,6 +17,12 @@ If an object is a callback (pointer to a function that will be called in another
 
 Some functions may also require multiple handles. The "primary" handle, will be the one whose name will be mentioned after `dfl` and the "secondary" handle will be suffixed as a phrase in the end of the name (ex. `ToSession`, `WithDevice`)
 
+## Arguments and Struct Fields
+The following are true only for those functions and structs exposed in `Dragonfly.h`
+- When an argument/field is a handle, its name is prefixed with `h`.
+- When an argument/field is a pointer to *anything* its prefixed with `p`. If it's a pointer to a handle, it will be prefixed with `ph`.
+- When an argument/field is a type that is neither a handle nor a type, it won't be prefixed with anything.
+
 ## Error Codes
 Error codes are all defined as macros, hence they are prefixed with `DFL_`. Everything is in capitals. Every word in an error code is separated with an underscore (`_`). Error codes follow the following pattern:
 
