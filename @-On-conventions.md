@@ -1,4 +1,4 @@
-This page is dedicated to explaining the naming schemes that Dragonfly uses for the objects it defines. Much of it is inspired from libraries like Vulkan and GLFW. 
+This page is dedicated to explaining the naming schemes and other conventions that Dragonfly uses. Much of it is inspired from libraries like Vulkan and GLFW. 
 
 Every Dragonfly object is prefixed with `dfl` in some form dependent on what it is:
 * **MACROS** get prefixed with `DFL_`
