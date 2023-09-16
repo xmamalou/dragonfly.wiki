@@ -23,6 +23,7 @@ Dragonfly separates its functions into four main categories:
 - Change
 - Get & Set
 - Destroy 
+
 **Initialize** concerns functions that return newly created handles.
 **Change** concerns functions that change handles and mark them with error codes. They are all of type `void`.
 **Get & Set** concerns functions that get information from handles or set said information. For the latter, the difference with the functions of the **Change** category is that the **Set** functions are guaranteed to not fail.
