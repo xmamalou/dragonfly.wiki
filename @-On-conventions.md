@@ -17,6 +17,17 @@ If an object is a callback (pointer to a function that will be called in another
 
 Some functions may also require multiple handles. The "primary" handle, will be the one whose name will be mentioned after `dfl` and the "secondary" handle will be suffixed as a phrase in the end of the name (ex. `ToSession`, `WithDevice`)
 
+## Structure
+Dragonfly separates its functions into four main categories:
+- Initialize
+- Change
+- Get & Set
+- Destroy 
+**Initialize** concerns functions that return newly created handles.
+**Change** concerns functions that change handles and mark them with error codes. They are all of type `void`.
+**Get & Set** concerns functions that get information from handles or set said information. For the latter, the difference with the functions of the **Change** category is that the **Set** functions are guaranteed to not fail.
+**Destroy** concerns functions that terminate objects related to handles and free their resources.
+
 ## Arguments and Struct Fields
 The following are true only for those functions and structs exposed in `Dragonfly.h`
 - When an argument/field is a handle, its name is prefixed with `h-`.
