@@ -4,4 +4,4 @@ Welcome to the Dragonfly wiki! This serves as a place to document both Dragonfly
 
 This also means that whatever is in this documentation is subject to change.
 
-Source code wise, everything here is defined in the `Dragonfly-C/Dragonfly.h` file, which is intended to be the main (and only) file to be included when using Dragonfly (excluding the dynamic library itself)
+The declarations and definitions of Dragonfly's components can be found across its modules.
