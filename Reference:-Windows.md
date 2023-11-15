@@ -159,7 +159,7 @@ class WindowProcess
 ```
 
 > [!IMPORTANT]
-> `WindowProcess` is a pure abstract class. It is meant to be derived upon by user-defined classes.
+> `WindowProcess` is a pure abstract class. It is meant to be derived from by user-defined classes.
 
 # Functions
 
