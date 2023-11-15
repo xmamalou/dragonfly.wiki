@@ -131,7 +131,7 @@ Window window(const WindowInfo& createInfo);
 the HWND of the window referenced by the `Dfl::Observer::Window` object
 
 > [!WARNING]
-> The returned handle should **not** be used lightly. Trying to change the attributes of a window without using Dragonfly can lead to unintended side effects and unintended behaviour. Use it only in a way that does *not* modify the window pointed to by the handle.
+> The returned handle should **not** be used lightly. Trying to change the attributes of a window without using Dragonfly can lead to unintended side effects and unintended behaviour. Use it only in a way that does *not* modify the graphical properties of the window pointed to by the handle.
 
 ### `Dfl::Observer::Window::IsOnscreen`
 
