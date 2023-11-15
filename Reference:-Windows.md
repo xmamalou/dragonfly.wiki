@@ -123,7 +123,7 @@ Window window(const WindowInfo& createInfo);
 **RETURNS**
 - `WindowError::Success` on success.
 - `WindowError::APIInitError` should GLFW fail to initialize. Not applicable if `createInfo.hWindow != nullptr`.
-- `WindowError::WindowInitError` should the window fail to open `createInfo.hWindow != nullptr`.
+- `WindowError::WindowInitError` should the window fail to open. Not applicable if `createInfo.hWindow != nullptr`.
 
 ### `Dfl::Observer::Window::WindowHandle`
 
@@ -149,7 +149,7 @@ a bool value.
 
 ## `Dfl::Observer::WindowProcess`
 
-*`WindowProcess` is a pure abstract class representing functions (or, to be precise, functors) meant to be run by a window thread. They are executed every `1/Rate` seconds, where `Rate` refers to the framerate specified by `createInfo.DoVsync` and `createInfo.Rate` in [`Dfl::Observer::Window::Window`](#Dfl::Observer::Window::Window)*
+*`WindowProcess` is a pure abstract class representing functions (or, to be precise, functors) meant to be run by a window thread. They are executed every `1/Rate` seconds, where `Rate` refers to the framerate specified by `createInfo.DoVsync` and `createInfo.Rate` in [`Dfl::Observer::Window::Window`](#dflobserverwindowwindow)*
 
 ```c++
 class WindowProcess
@@ -165,7 +165,7 @@ class WindowProcess
 
 ## `Dfl::Observer::PushProcess`
 
-*Push a [`Dfl::Observer::WindowProcess`](#Dfl::Observer::WindowProcess) process to an initiated window's process stack.*
+*Push a [`Dfl::Observer::WindowProcess`](#dflobserverwindowprocess) process to an initiated window's process stack.*
 
 ```c++
 void PushProcess(WindowProcess& process, Window& window);
