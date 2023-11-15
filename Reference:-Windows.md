@@ -178,4 +178,7 @@ void PushProcess(WindowProcess& process, Window& window);
 > [!NOTE]
 > Processes are executed based on the order they are placed on the stack. They are executed as soon as they are placed.
 >
-> The calling thread is blocked until it can place processes on the stack. Once this is done, the function returns.
+> The calling thread is blocked until it can place processes on the stack. This means that the more processes (or the slower the processes are) the window has to execute, the longer time the calling thread needs to wait. Do not use `PushProcess` unless necessary. Do not offload logic unrelated to the window itself in a substantial way to its process stack.
+
+> [!WARNING]
+> Processes are referenced using their pointer. This means that they should not go out of scope before a window object is destroyed. Else, undefined behaviour will occur
