@@ -175,6 +175,9 @@ a bool value.
 
 *`WindowProcess` is a pure abstract class representing functions (or, to be precise, functors) meant to be run by a window thread. They are executed every `1/Rate` seconds, where `Rate` refers to the framerate specified by `createInfo.DoVsync` and `createInfo.Rate` in [`Dfl::Observer::Window::Window`](#dflobserverwindowwindow)*
 
+> [!IMPORTANT]
+> Don't forget that `WindowProcess` cannot be used by itself. It is meant to be derived from by user-defined classes.
+
 ```c++
 class WindowProcess
 {
@@ -193,9 +196,6 @@ class WindowProcess
 ### `Dfl::Observer::WindowProcess::Destroy`
 
 *Is run once the window is closed.*
-
-> [!IMPORTANT]
-> `WindowProcess` is a pure abstract class. It is meant to be derived from by user-defined classes.
 
 # Functions
 
