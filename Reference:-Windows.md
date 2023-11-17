@@ -190,7 +190,7 @@ class WindowProcess
 **PARAMETERS**
 - `args`: a [`Dfl::Observer::WindowProcessArgs`](#dflobserverwindowprocessargs) object containing information about a window.
 
-### `Dfl::Observer::WindowProcess::operator()`
+### `Dfl::Observer::WindowProcess::Destroy`
 
 *Is run once the window is closed.*
 
