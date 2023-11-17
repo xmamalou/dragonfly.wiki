@@ -118,8 +118,9 @@ struct WindowProcessArgs
 ## `Dfl::Observer::Window`
 
 *Windows are the surfaces upon which Dragonfly renders. May be either onscreen or offscreen (rendering surfaces)*
->[!NOTE]
-> Currently, Dragonfly hasn't implemented offscreen rendering support in any way.
+>[!IMPORTANT]
+> Windows are non-copyable structures, as they contain mutexes for thread synchronization. That means you cannot do stuff like declaring `std::vector<Dfl::Observer::Window>` or similar structures that require copying a `Dfl::Observer::Window`. You can reference a window, though, using pointers
+
 ```c++
 class Window
 {  
