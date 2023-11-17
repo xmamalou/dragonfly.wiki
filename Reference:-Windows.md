@@ -83,7 +83,7 @@ struct WindowInfo
    std::tuple<int, int> Position;
    std::string_view     WindowTitle;
 
-   std::vector<WindowProcess*> Processes;
+   std::vector<WindowProcess*> pProcesses;
 
    HWND hWindow;
 };
@@ -96,7 +96,7 @@ Fields:
 - `Rate`: The framerate of the window. Ignored if `DoVsync == true` (default: `60`)
 - `Position`: The position of the window relative to the screenspace (default: `std::make_tuple(0, 0)`)
 - `WindowTitle`: The title of the window (default: `"Dragonfly App"`)
-- `Processes`: The processes to be run by a thread window, every `1/Rate` seconds (default: none). Pointers of members of abstract class [`Dfl::Observer::WindowProcess](#dflobserverwindowprocess)
+- `pProcesses`: The processes to be run by a thread window, every `1/Rate` seconds (default: none). Pointers of members of abstract class [`Dfl::Observer::WindowProcess](#dflobserverwindowprocess)
 - `hWindow`: If `nullptr` Dragonfly creates a window, should `IsVisible == true`. Otherwise, `IsVisible` is ignored and Dragonfly uses the window pointed to as a rendering surface (default: `nullptr`)
 
 ## `Dfl::Observer::WindowProcessArgs`
