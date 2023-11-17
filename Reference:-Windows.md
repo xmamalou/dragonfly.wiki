@@ -97,7 +97,7 @@ Fields:
 - `Position`: The position of the window relative to the screenspace (default: `std::make_tuple(0, 0)`)
 - `WindowTitle`: The title of the window (default: `"Dragonfly App"`)
 - `pProcesses`: The processes to be run by a thread window, every `1/Rate` seconds (default: none). Pointers of members of abstract class [`Dfl::Observer::WindowProcess](#dflobserverwindowprocess)
-- `hWindow`: If `nullptr` Dragonfly creates a window, should `IsVisible == true`. Otherwise, `IsVisible` is ignored and Dragonfly uses the window pointed to as a rendering surface (default: `nullptr`)
+- `hWindow`: If `nullptr` Dragonfly creates a window. Otherwise, Dragonfly uses the window pointed to as a rendering surface (default: `nullptr`)
 
 ## `Dfl::Observer::WindowProcessArgs`
 
