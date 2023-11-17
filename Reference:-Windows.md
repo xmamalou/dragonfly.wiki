@@ -3,6 +3,32 @@ Window related components are defined in the `Dragonfly.Observer-Window.ixx` mod
 >[!IMPORTANT]
 > Root namespace is `Dfl::Observer`. Henceforth, it is implied that any name is preceded by `Dfl::Observer::`, if it's not already explicitly written out. For example, for a name `Foo` of a component in this document, it is implied that the actual name is `Dfl::Observer::Foo`.
 
+# Constants
+
+## `Dfl::Observer::DefaultWidth`
+
+*Width of a common resolution*
+
+```c++
+constexpr uint32_t DefaultWidth{ 1920 };
+```
+
+## `Dfl::Observer::DefaultHeight`
+
+*Height of a common resolution*
+
+```c++
+constexpr uint32_t DefaultHeight{ 1080 };
+```
+
+## `Dfl::Observer::DefaultResolution`
+
+*A common resolution*
+
+```c++
+constexpr uint32_t DefaultResolution{ std::make_tuple<uint32_t, uint32_t>(DefaultWidth, DefaultHeight) };
+```
+
 # Enum Classes
 
 ## `Dfl::Observer::WindowError`
@@ -59,7 +85,6 @@ struct WindowInfo
 
    std::vector<WindowProcess*> Processes;
 
-   bool IsVisible;
    HWND hWindow;
 };
 ```
@@ -72,7 +97,6 @@ Fields:
 - `Position`: The position of the window relative to the screenspace (default: `std::make_tuple(0, 0)`)
 - `WindowTitle`: The title of the window (default: `"Dragonfly App"`)
 - `Processes`: The processes to be run by a thread window, every `1/Rate` seconds (default: none)
-- `IsVisible`: Whether the window is an actual window or just an offscreen rendering surface (default: `true`)
 - `hWindow`: If `nullptr` Dragonfly creates a window, should `IsVisible == true`. Otherwise, `IsVisible` is ignored and Dragonfly uses the window pointed to as a rendering surface (default: `nullptr`)
 
 ## `Dfl::Observer::WindowProcessArgs`
@@ -155,8 +179,20 @@ a bool value.
 class WindowProcess
 {
   virtual void operator () (WindowProcessArgs& args) = 0;
+  virtual void Destroy() = 0;
 };
 ```
+
+### `Dfl::Observer::WindowProcess::operator()`
+
+*Overloaded (). Is run every frame the window is set to run on. That is, the monitor's refresh rate, should `DoVsync == true` or `1/Rate` seconds, where Rate is the field defined in [`Dfl::Observer::WindowInfo`](#dflobserverwindowinfo)*
+
+**PARAMETERS**
+- `args`: a [`Dfl::Observer::WindowProcessArgs`](#dflobserverwindowprocessargs) object containing information about a window.
+
+### `Dfl::Observer::WindowProcess::operator()`
+
+*Is run once the window is closed.*
 
 > [!IMPORTANT]
 > `WindowProcess` is a pure abstract class. It is meant to be derived from by user-defined classes.
