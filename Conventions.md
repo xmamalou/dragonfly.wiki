@@ -68,6 +68,7 @@ Errors are **always** negative. Warnings are **always** positive. Success with n
 
 The first 4 bits of the error code represent the API that the error is associated with. For now, these are the following numbers used:
 - `0x1XXX` for generic error codes, std library error codes or STL error codes.
+- `0x2XXX` for Win32 or Windows API error codes.
 - `0x4XXX` for Vulkan error codes.
 
 The next 4 bits represent a general category that the error code is about. Example: for Vulkan error codes, an error code with the 8 highest bits being `0x42XX` represents device related errors.
