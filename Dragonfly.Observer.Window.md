@@ -27,15 +27,13 @@ Represents a common window resolution.
 ### WindowError
 ```cpp
 enum class WindowError { 
-    Success             = 0,
-    GlfwAPIInitError    = -0x3101,
-    GlfwWindowInitError = -0x3201
+    Success              = 0,
+    Win32WindowInitError = -0x2101
 };
 ```
 Represents possible errors a window might receive
 - `Success`: The window has not encountered any issues.
-- `GlfwAPIInitError`: The GLFW API could not be initialized. See [the GLFW documentation](https://www.glfw.org/docs/latest/intro_guide.html#intro_init_init) for possible hints on why this may have happened.
-- `GlfwWindowInitError`: The window could not be created. See [the GLFW documentation](https://www.glfw.org/docs/latest/window_guide.html#window_creation) for possible hints on why this may have happened.
+- `Win32WindowInitError`: The window could not be created. 
 
 ## Structures
 ### WindowInfo
@@ -47,7 +45,7 @@ struct WindowInfo {
    bool                            DoVsync{ true };
    uint32_t                        Rate{ 60 };
    std::array<int, 2>              Position{ {0, 0} };
-   std::basic_string_view<char8_t> WindowTitle{ u8"Dragonfly App" }; 
+   std::basic_string_view<wchar_t> WindowTitle{ L"Dragonfly App" }; 
 };
 ```
 Contains information which a window will use when being created
@@ -69,7 +67,7 @@ class Window;
 ```cpp
 Window::Window(const WindowInfo& info);
 ```
-Constructs a window object with the properties specified in [`info`](#WindowInfo). Initializes GLFW if not already initialized. 
+Constructs a window object with the properties specified in [`info`](#WindowInfo). 
 
 > [!NOTE]
 > Dragonfly windows are not resizable. There's currently no way to resize a window.
@@ -81,10 +79,7 @@ Constructs a window object with the properties specified in [`info`](#WindowInfo
 ```cpp
 Window::~Window();
 ```
-Destroys a window object and terminates GLFW *if and only if* every window created by Dragonfly has gone out of scope.
-
-> [!WARNING]
-> If you use GLFW alongside Dragonfly **DO NOT** attempt to terminate GLFW on your own. It is best to allow it to terminate by letting all Dragonfly window objects go out of scope.
+Destroys a window object.
 
 #### GetErrorCode
 ```cpp
@@ -98,8 +93,8 @@ const HWND Window::GetHandle() const noexcept;
 ```
 Returns the Win32 API HWND for the current window.
 
-> [!WARNING]
-> **DO NOT** attempt to modify the window, unless you **CAN** guarantee that the renderer, which's associated with it, won't have its swapchain or surface invalidated.
+> [!IMPORTANT]
+> It is planned for Dragonfly to detect possible changes that could invalidate its current swapchain. Currently, however, this is not done. 
 
 #### GetCloseStatus
 ```cpp
