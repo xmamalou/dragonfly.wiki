@@ -31,7 +31,7 @@ enum class WindowError {
     Win32WindowInitError = -0x2101
 };
 ```
-Represents possible errors a window might receive
+Represents possible errors a window might receive upon creation.
 - `Success`: The window has not encountered any issues.
 - `Win32WindowInitError`: The window could not be created. 
 
