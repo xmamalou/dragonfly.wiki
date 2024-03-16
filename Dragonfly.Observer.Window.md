@@ -88,7 +88,7 @@ Destroys a window object.
 ```cpp
 const WindowError Window::GetErrorCode() const noexcept;
 ```
-Returns the error code of a window. Use it right after the construction of a window.
+Returns an error code that the constructor may have thrown.
 
 #### GetHandle
 ```cpp
