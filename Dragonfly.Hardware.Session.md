@@ -24,7 +24,7 @@ export enum class [[nodiscard]] SessionError{
 Represents possible errors a session might receive upon creation.
 - `Success`: The session has not encountered any issue.
 - `VkInstanceCreationError`: A generic error was encountered whilst creating the Vulkan Instance.
-- `VkBadDriverError``: The Vulkan driver is outdated or has shown some other issue.
+- `VkBadDriverError`: The Vulkan driver is outdated or has shown some other issue.
 - `VkNoDevicesError`: No Vulkan capable devices were found on the computer.
 - `VkNoLayersError`: (Applicable if Debugging is enabled) No Vulkan layers were found on the device.
 - `VkNoExpectedLayersError`: (Applicable if Debugging is enabled) The desired Vulkan layers were not found.
