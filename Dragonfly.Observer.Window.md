@@ -72,7 +72,7 @@ Constructs a window object with the properties specified in [`info`](#WindowInfo
 > [!NOTE]
 > Dragonfly windows are not resizable. There's currently no way to resize a window.
 
-> [!WARNING]
+> [!CAUTION]
 > A Window object **SHALL NOT** be accessed concurrently by multiple threads. Undefined behaviour **WILL** occur.
 
 #### Destructor
