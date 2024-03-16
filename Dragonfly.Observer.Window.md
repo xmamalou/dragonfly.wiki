@@ -35,6 +35,9 @@ Represents possible errors a window might receive
 - `Success`: The window has not encountered any issues.
 - `Win32WindowInitError`: The window could not be created. 
 
+> [!TIP]
+> Dragonfly marks error enumerations as `[[ nodiscard ]]`. It's good practice to always check the returning error code
+
 ## Structures
 ### WindowInfo
 ```cpp
