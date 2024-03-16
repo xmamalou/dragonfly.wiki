@@ -57,7 +57,7 @@ struct Processor{
 ```
 Contains information about the host's processor.
 - `Count`: Amount of logical cores.
-- `Speed`: Speed of the processor, in Hz.
+- `Speed`: Speed of the processor, in MHz.
 
 ## Class
 ### Session
