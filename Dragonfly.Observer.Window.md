@@ -51,7 +51,7 @@ struct WindowInfo {
    std::basic_string_view<wchar_t> WindowTitle{ L"Dragonfly App" }; 
 };
 ```
-Contains information which a window will use during creation.
+Contains information a window will use during creation.
 - `Resolution`: The resolution of the window.
 - `View`: Currently reserved and not used.
 - `DoFullscreen`: Whether the window should enter fullscreen.
