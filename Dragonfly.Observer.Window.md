@@ -2,7 +2,7 @@
 Windows are what Dragonfly renders to.
 
 > [!NOTE]
-> Unless otherwise specified, all identifiers mentioned here belong in the `Dfl::Observer` namespace
+> Unless otherwise specified, all identifiers mentioned here belong in the `Dfl::Observer::Window` namespace, with **exception** to the `Window` class, which belongs in the `Dfl::Window` namespace
 
 ## Constant Expressions
 ### DefaultWidth
