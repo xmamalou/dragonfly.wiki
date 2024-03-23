@@ -2,7 +2,7 @@
 Sessions are used as a hub for host information and hold Vulkan instances.
 
 > [!NOTE]
-> Unless otherwise specified, all identifiers mentioned here belong in the `Dfl::Hardware` namespace
+> Unless otherwise specified, all identifiers mentioned here belong in the `Dfl::Hardware::Session` namespace, with **exception** to the `Session` class, which belongs in the `Dfl::Hardware` namespace
 
 > [!NOTE]
 > Dragonfly requires Vulkan 1.3 and newer to work.
