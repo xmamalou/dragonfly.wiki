@@ -12,13 +12,12 @@ where square brackets denote the enclosed part to be optional and `(.ClassName|-
 
 Module names themselves use the same name, without the file extension and replacing dashes with colons (`:`), for partial modules.
 
-Modules that end in `.ClassName` export, at least, the following:
-- a class with name `ClassName`, which represents the core object the module is about.
-- a struct with name `ClassNameInfo`, which represents a struct of parameters to be passed to the afore-mentioned class's constructor.
-- an enum class with name `ClassNameError`, which represents possible error codes that will be stored in a `ClassName` object.
+Modules that end in `.ClassName` export a class with name `ClassName`, which represents the core object the module is about, and is **guaranteed to contain the following types:
+- a struct with name `Info` (so `ClassName::Info`), which represents a struct of parameters to be passed to the afore-mentioned class's constructor.
+- an enum class with name `Error` (so `ClassName::Error`), which represents possible error codes that will be stored in a `ClassName` object.
 
 > [!NOTE]
-> The general aim for Dragonfly is for the end programmer to only need to use those three exports from such modules.
+> Whatever other types are defined in the main classes but are not meant to be used by the end programmer won't be mentioned in the documentation.
 
 ## Naming conventions
 ### Root namespace
@@ -38,11 +37,8 @@ Class, Enum class, Enum class field, Struct and Constant expression names consis
 
 > Example: `Dfl::Hardware::Device`
 
-> [!NOTE]
-> As described in [Organization](#Organization), the info struct that is used for a module's core class's constructor shares the name of the class with `Info` appended. The enum class containing the error codes concerning object initialization shares the name of the class with `Error` appended.
-
 > [!IMPORTANT]
-> Enum class fields representing errors have an additional convention used. The success code is always `Success`. Non success codes always have `Error` or `Warning` appended. If applicable, non success codes are prefixed with an abbreviation representing the API which the error code is related to. Example, upon Vulkan command pool creation error, Dragonfly will throw a `VkCmdPoolInitError` which is a field of the `Dfl::Graphics::RendererError` enum class.
+> Enum class fields representing errors have an additional convention used. The success code is always `Success`. Non success codes always have `Error` or `Warning` appended. If applicable, non success codes are prefixed with an abbreviation representing the API which the error code is related to. Example, upon Vulkan command pool creation error, Dragonfly will throw a `VkCmdPoolInitError` which is a field of the `Dfl::Graphics::Renderer::Error` enum class.
 
 #### Functions
 Function names begin with a verb and end with a noun or noun-like phrase. 
@@ -55,9 +51,9 @@ Struct and Class members follow the naming conventions described [here](#classes
 > [!NOTE]
 > By *handle*, it is meant here any type that really is just an underlying pointer. In other words, if a type is, in reality, a pointer type but its type name doesn't use an asterisk `*`, then an identifier of that type gets a name prefixed with `h`. Also, the amount of `p`s prefixed to an identifier name is equal to the amount of asterisks in its type name. So, an identifier of type `const char**` would be named something like `ppName`.
 
-> Example: `pAssocWindow`, which is a member of `Dfl::Graphics::RendererInfo` and of type `Dfl::Observer::Window * const`
+> Example: `pAssocWindow`, which is a member of `Dfl::Graphics::Renderer::Info` and of type `Dfl::Observer::Window * const`
 
-Iff an identifier represents an array or array-like type, then it must be named using a noun or noun-like phrase in *plural*. Iff the identifier is an array or array-like type containing pointer or handle types, the prefix rule still applies.
+Iff an identifier represents an array or array-like type, it must be named using a noun or noun-like phrase in *plural*. Iff the identifier is an array or array-like type containing pointer or handle types, the prefix rule still applies.
 
 Function parameters **always** follow ***camelCase***. The rule of prefixing pointer or handle types with `p` and `h` still applies.
 
