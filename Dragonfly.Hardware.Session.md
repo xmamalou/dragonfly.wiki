@@ -8,9 +8,9 @@ Sessions are used as a hub for host information and hold Vulkan instances.
 > Dragonfly requires Vulkan 1.3 and newer to work.
 
 ## Enumerations
-### SessionError
+### Error
 ```cpp
-enum class [[nodiscard]] SessionError{
+enum class [[nodiscard]] Error{
   Success                 = 0,
   // errors
   VkInstanceCreationError = -0x4101,
@@ -34,9 +34,9 @@ Represents possible errors a session might receive upon creation.
 > Dragonfly marks error enumerations as [[ nodiscard ]]. It's good practice to always check the returning error code.
 
 ## Structures
-### SessionInfo
+### Info
 ```cpp
-struct SessionInfo{
+struct Info{
   const std::string_view AppName{ "Dragonfly App" };
   const uint32_t         AppVersion{ 0 };
 
@@ -67,7 +67,7 @@ class Session;
 
 #### Constructor
 ```cpp
-Session::Session(const SessionInfo& info);
+Session::Session(const Info& info);
 ```
 Constructs a Session object with the properties specified in [`info`](#SessionInfo).
 
@@ -79,7 +79,7 @@ Destroys a Session object.
 
 #### GetErrorCode
 ```cpp
-const SessionError Session::GetErrorCode() const noexcept;
+const Error Session::GetErrorCode() const noexcept;
 ```
 Returns an error code that the constructor may have thrown.
 
