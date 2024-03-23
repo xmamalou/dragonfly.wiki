@@ -10,7 +10,7 @@ Sessions are used as a hub for host information and hold Vulkan instances.
 ## Enumerations
 ### SessionError
 ```cpp
-export enum class [[nodiscard]] SessionError{
+enum class [[nodiscard]] SessionError{
   Success                 = 0,
   // errors
   VkInstanceCreationError = -0x4101,
