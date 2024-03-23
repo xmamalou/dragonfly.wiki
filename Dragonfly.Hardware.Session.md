@@ -69,7 +69,7 @@ class Session;
 ```cpp
 Session::Session(const Info& info);
 ```
-Constructs a Session object with the properties specified in [`info`](#SessionInfo).
+Constructs a Session object with the properties specified in [`Info`](#Info).
 
 #### Destructor
 ```cpp
@@ -81,7 +81,7 @@ Destroys a Session object.
 ```cpp
 const Error Session::GetErrorCode() const noexcept;
 ```
-Returns an error code that the constructor may have thrown.
+Returns an error code that the constructor may have thrown (see [`Error`](#Error)).
 
 #### GetCPU
 ```cpp
