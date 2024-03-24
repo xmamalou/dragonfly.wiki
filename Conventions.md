@@ -12,7 +12,7 @@ where square brackets denote the enclosed part to be optional and `(.ClassName|-
 
 Module names themselves use the same name, without the file extension and replacing dashes with colons (`:`), for partial modules.
 
-Modules that end in `.ClassName` export a class with name `ClassName`, which represents the core object the module is about, and is **guaranteed to contain the following types:
+Modules that end in `.ClassName` export a class with name `ClassName`, which represents the core object the module is about, and is **guaranteed** to contain the following types:
 - a struct with name `Info` (so `ClassName::Info`), which represents a struct of parameters to be passed to the afore-mentioned class's constructor.
 - an enum class with name `Error` (so `ClassName::Error`), which represents possible error codes that will be stored in a `ClassName` object.
 
