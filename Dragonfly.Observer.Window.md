@@ -7,26 +7,26 @@ Windows are what Dragonfly renders to.
 ## Constant Expressions
 ### DefaultWidth
 ```cpp
-constexpr uint32_t DefaultWidth{ 1920 };
+static constexpr uint32_t DefaultWidth{ 1920 };
 ```
 Represents a common window width.
 
 ### DefaultWidth
 ```cpp
-constexpr uint32_t DefaultHeight{ 1080 };
+static constexpr uint32_t DefaultHeight{ 1080 };
 ```
 Represents a common window height.
 
 ### DefaultResolution
 ```cpp
-constexpr std::array<uint32_t, 2> DefaultHeight{ DefaultWidth, DefaultHeight };
+static constexpr std::array<uint32_t, 2> DefaultHeight{ DefaultWidth, DefaultHeight };
 ```
 Represents a common window resolution.
 
 ## Enumerations
-### WindowError
+### Error
 ```cpp
-enum class WindowError { 
+enum class Error { 
     Success              = 0,
     Win32WindowInitError = -0x2101
 };
@@ -39,9 +39,9 @@ Represents possible errors a window might receive upon creation.
 > Dragonfly marks error enumerations as `[[ nodiscard ]]`. It's good practice to always check the returning error code
 
 ## Structures
-### WindowInfo
+### Info
 ```cpp
-struct WindowInfo {
+struct Info {
    std::array<uint32_t, 2>         Resolution{ DefaultResolution };
    std::array<uint32_t, 2>         View{ DefaultResolution };
    bool                            DoFullscreen{ false };
@@ -68,9 +68,9 @@ class Window;
 
 #### Constructor
 ```cpp
-Window::Window(const WindowInfo& info);
+Window::Window(const Info& info);
 ```
-Constructs a window object with the properties specified in [`info`](#WindowInfo). 
+Constructs a window object with the properties specified in [`Info`](#Info). 
 
 > [!NOTE]
 > Dragonfly windows are not resizable. There's currently no way to resize a window.
@@ -86,9 +86,9 @@ Destroys a window object.
 
 #### GetErrorCode
 ```cpp
-const WindowError Window::GetErrorCode() const noexcept;
+const Error Window::GetErrorCode() const noexcept;
 ```
-Returns an error code that the constructor may have thrown.
+Returns an error code that the constructor may have thrown (see [`Error`](#Error)).
 
 #### GetHandle
 ```cpp
