@@ -6,11 +6,11 @@ I have set down a couple of conventions for myself to use when making Dragonfly.
 Dragonfly is split into modules. Module file names are named using the following convention:
 
 ```
-Dragonfly[.SubNamespace[(.ClassName|-PartialModuleName)]].ixx
+Dragonfly[.SubNamespace[(.ClassName|-ModulePartitionName)]].ixx
 ```
-where square brackets denote the enclosed part to be optional and `(.ClassName|-PartialModuleName)` denoting either a dot (`.`) followed by a class name or a dash (`-`) followed by a name that represents the partial module (***NOTE:*** both cannot appear at once). `SubNamespace` and `ClassName` represent the possible namespace that is defined in the module and the possible name of the class that is defined in the same module respectively.
+where square brackets denote the enclosed part to be optional and `(.ClassName|-ModulePartitionName)` denoting either a dot (`.`) followed by a class name or a dash (`-`) followed by a name that represents the partial module (***NOTE:*** both cannot appear at once). `SubNamespace` and `ClassName` represent the possible namespace that is defined in the module and the possible name of the class that is defined in the same module respectively.
 
-Module names themselves use the same name, without the file extension and replacing dashes with colons (`:`), for partial modules.
+Module names themselves use the same name, without the file extension and replacing dashes with colons (`:`), for module partitions.
 
 Modules that end in `.ClassName` export a class with name `ClassName`, which represents the core object the module is about, and is **guaranteed** to contain the following types:
 - a struct with name `Info` (so `ClassName::Info`), which represents a struct of parameters to be passed to the afore-mentioned class's constructor.
