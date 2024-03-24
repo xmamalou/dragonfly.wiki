@@ -2,31 +2,31 @@
 Windows are what Dragonfly renders to.
 
 > [!NOTE]
-> Unless otherwise specified, all identifiers mentioned here belong in the `Dfl::Observer::Window` namespace, with **exception** to the `Window` class, which belongs in the `Dfl::Window` namespace
+> Unless otherwise specified, all identifiers mentioned here belong in the `Dfl::Observer` namespace
 
 ## Constant Expressions
 ### DefaultWidth
 ```cpp
-static constexpr uint32_t DefaultWidth{ 1920 };
+static constexpr uint32_t Window::DefaultWidth{ 1920 };
 ```
 Represents a common window width.
 
 ### DefaultWidth
 ```cpp
-static constexpr uint32_t DefaultHeight{ 1080 };
+static constexpr uint32_t Window::DefaultHeight{ 1080 };
 ```
 Represents a common window height.
 
 ### DefaultResolution
 ```cpp
-static constexpr std::array<uint32_t, 2> DefaultHeight{ DefaultWidth, DefaultHeight };
+static constexpr std::array<uint32_t, 2> Window::DefaultResolution{ DefaultWidth, DefaultHeight };
 ```
 Represents a common window resolution.
 
 ## Enumerations
 ### Error
 ```cpp
-enum class Error { 
+enum class Window::Error { 
     Success              = 0,
     Win32WindowInitError = -0x2101
 };
@@ -41,7 +41,7 @@ Represents possible errors a window might receive upon creation.
 ## Structures
 ### Info
 ```cpp
-struct Info {
+struct Window::Info {
    std::array<uint32_t, 2>         Resolution{ DefaultResolution };
    std::array<uint32_t, 2>         View{ DefaultResolution };
    bool                            DoFullscreen{ false };
@@ -86,7 +86,7 @@ Destroys a window object.
 
 #### GetErrorCode
 ```cpp
-const Error Window::GetErrorCode() const noexcept;
+const Window::Error Window::GetErrorCode() const noexcept;
 ```
 Returns an error code that the constructor may have thrown (see [`Error`](#Error)).
 
