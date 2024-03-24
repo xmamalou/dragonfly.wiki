@@ -2,7 +2,7 @@
 Sessions are used as a hub for host information and hold Vulkan instances.
 
 > [!NOTE]
-> Unless otherwise specified, all identifiers mentioned here belong in the `Dfl::Hardware::Session` namespace, with **exception** to the `Session` class, which belongs in the `Dfl::Hardware` namespace
+> Unless otherwise specified, all identifiers mentioned here belong in the `Dfl::Hardware` namespace
 
 > [!NOTE]
 > Dragonfly requires Vulkan 1.3 and newer to work.
@@ -10,7 +10,7 @@ Sessions are used as a hub for host information and hold Vulkan instances.
 ## Enumerations
 ### Error
 ```cpp
-enum class [[nodiscard]] Error{
+enum class [[nodiscard]] Session::Error{
   Success                 = 0,
   // errors
   VkInstanceCreationError = -0x4101,
@@ -36,7 +36,7 @@ Represents possible errors a session might receive upon creation.
 ## Structures
 ### Info
 ```cpp
-struct Info{
+struct Session::Info{
   const std::string_view AppName{ "Dragonfly App" };
   const uint32_t         AppVersion{ 0 };
 
@@ -50,7 +50,7 @@ Contains information a session will use during creation.
 
 ### Processor
 ```cpp
-struct Processor{
+struct Session::Processor{
   const Count{ 0 };
   const Speed{ 0 };
 }
@@ -79,7 +79,7 @@ Destroys a Session object.
 
 #### GetErrorCode
 ```cpp
-const Error Session::GetErrorCode() const noexcept;
+const Session::Error Session::GetErrorCode() const noexcept;
 ```
 Returns an error code that the constructor may have thrown (see [`Error`](#Error)).
 
