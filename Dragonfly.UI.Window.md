@@ -1,4 +1,4 @@
-# Window Class (`Dragonfly.Observer.Window` module)
+# Window Class (`Dragonfly.UI.Window` module)
 Windows are what Dragonfly renders to.
 
 > [!NOTE]
