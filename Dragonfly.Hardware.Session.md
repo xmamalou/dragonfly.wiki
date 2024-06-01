@@ -2,7 +2,7 @@
 Sessions are used as a hub for host information and hold Vulkan instances.
 
 > [!NOTE]
-> Unless otherwise specified, all identifiers mentioned here belong in the `Dfl::Hardware` namespace
+> Unless otherwise specified, all identifiers mentioned here belong in the `Dfl::Hardware::Session` namespace
 
 > [!NOTE]
 > Dragonfly expects Vulkan to be version 1.3 or newer
@@ -10,7 +10,7 @@ Sessions are used as a hub for host information and hold Vulkan instances.
 ## Types
 ### Info
 ```cpp
-struct Session::Info{
+struct Info{
   const std::string_view AppName{ "Dragonfly App" };
   const uint32_t         AppVersion{ 0 };
 
@@ -24,18 +24,21 @@ Contains information a session will use during creation.
 
 ### Characteristics
 ```cpp
-struct Session::Characteristics{
+struct Characteristics{
+  struct Processor;
+
   const Processor CPU{ };
   const uint64_t Memory{ 0 };
 }
 ```
 Contains information about the host's processor.
+- `Processor`: A type representing CPU information.
 - `CPU`: Information about the CPU.
 - `Memory`: Size of memory, in MB.
 
 ### Characteristics::Processor
 ```cpp
-struct Session::Characteristics::Processor{
+struct Processor{
   const uint32_t Count{ 0 };
   const uint64_t Speed{ 0 };
 }
@@ -46,7 +49,7 @@ Contains information about the host's processor.
 
 ### Handles
 ```cpp
-struct Session::Handles {
+struct Handles {
   const VkInstance                    hInstance{ nullptr };
   const VkDebugUtilsMessengerEXT      hDbMessenger{ nullptr };
   const std::vector<VkPhysicalDevice> hDevices{};
@@ -60,7 +63,7 @@ Contains the handles useful to the session.
 ## Functions
 ### *Constructor*
 ```cpp
-Session::Session(const Info& info);
+Session(const Info& info);
 ```
 Constructs a Session object with the properties specified in [`Info`](#Info). Creates a Vulkan Instance.
 
@@ -69,13 +72,13 @@ Constructs a Session object with the properties specified in [`Info`](#Info). Cr
 
 ### *Destructor*
 ```cpp
-Session::~Session();
+~Session();
 ```
 Destroys a Session object, including the Vulkan Instance it creates.
 
 ### GetInstance
 ```cpp
-const VkInstance Session::GetInstance() const noexcept;
+const VkInstance GetInstance() const noexcept;
 ```
 Get the handle of the Vulkan instance created for the session.
 #### Returns
@@ -86,7 +89,7 @@ A handle of type `VkInstance`.
 
 ### GetDeviceCount
 ```cpp
-const uint64_t Session::GetDeviceCount() const noexcept;
+const uint64_t GetDeviceCount() const noexcept;
 ```
 Query the amount of physical Vulkan-capable devices on the system
 #### Returns
@@ -94,7 +97,7 @@ A number representing the size of the physical device array (See [`Session::Hand
 
 ### GetDeviceName
 ```cpp
-const std::string Session::GetDeviceName(const uint32_t& index) const noexcept;
+const std::string GetDeviceName(const uint32_t& index) const noexcept;
 ```
 Get a physical device's name.
 #### Parameters
@@ -104,7 +107,7 @@ The name of the device pointed to by `index`. "N/A" otherwise.
 
 ### GetDeviceHandle
 ```cpp
-const VkPhysicalDevice Session::GetDeviceHandle(const uint32_t& index) const noexcept;
+const VkPhysicalDevice GetDeviceHandle(const uint32_t& index) const noexcept;
 ```
 Get a physical device.
 #### Parameters
@@ -114,7 +117,7 @@ A handle of type `VkPhysicalDevice` if index is within bounds. `nullptr` otherwi
 
 ### GetCharacteristics
 ```cpp
-const Characteristics& Session::GetCharacteristics() const noexcept;
+const Characteristics& GetCharacteristics() const noexcept;
 ```
 Query information about the host
 #### Returns 
