@@ -77,7 +77,9 @@ Destroys a Session object, including the Vulkan Instance it creates.
 ```cpp
 const VkInstance Session::GetInstance() const noexcept;
 ```
-Returns the Vulkan instance created for the session.
+Get the handle of the Vulkan instance created for the session.
+#### Returns
+A handle of type `VkInstance`.
 
 > [!CAUTION]
 > Do not attempt to destroy the Vulkan instance on your own. The destructor takes care of that.
@@ -86,23 +88,35 @@ Returns the Vulkan instance created for the session.
 ```cpp
 const uint64_t Session::GetDeviceCount() const noexcept;
 ```
-Returns the amount of Vulkan capable devices on the computer.
+Query the amount of physical Vulkan-capable devices on the system
+#### Returns
+A number representing the size of the physical device array (See [`Session::Handles`](#Handles)).
 
 ### GetDeviceName
 ```cpp
 const std::string Session::GetDeviceName(const uint32_t& index) const noexcept;
 ```
-Returns the name of the device pointed to by the index. Returns "N/A" if index is out of bounds.
+Get a physical device's name.
+#### Parameters
+- `index`: An index representing the device in the device array (See [`Session::Handles`](#Handles)).
+#### Returns
+The name of the device pointed to by `index`. "N/A" otherwise.
 
 ### GetDeviceHandle
 ```cpp
 const VkPhysicalDevice Session::GetDeviceHandle(const uint32_t& index) const noexcept;
 ```
-Returns the handle of the physical device pointed to by the index. Returns `nullptr` if index is out of bounds.
+Get a physical device.
+#### Parameters
+- `index`: An index representing the device in the device array (See [`Session::Handles`](#Handles)).
+#### Returns
+A handle of type `VkPhysicalDevice` if index is within bounds. `nullptr` otherwise.
 
 ### GetCharacteristics
 ```cpp
 const Characteristics& Session::GetCharacteristics() const noexcept;
 ```
-Returns a reference to a [`Session::Characteristics`](#Characteristics) struct, containing information about the host.
+Query information about the host
+#### Returns 
+A left reference to a struct of type [`Session::Characteristics`](#Characteristics).
 
