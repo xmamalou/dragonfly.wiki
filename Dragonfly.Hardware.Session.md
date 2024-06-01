@@ -46,7 +46,7 @@ Contains information about the host's processor.
 
 ### Handles
 ```cpp
-struct Handles {
+struct Session::Handles {
   const VkInstance                    hInstance{ nullptr };
   const VkDebugUtilsMessengerEXT      hDbMessenger{ nullptr };
   const std::vector<VkPhysicalDevice> hDevices{};
