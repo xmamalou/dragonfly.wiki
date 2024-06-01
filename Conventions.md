@@ -11,16 +11,13 @@ Every Dragonfly name is contained within the `Dfl` namespace.
 ### Casing
 Dragonfly generally uses ***PascalCase***. In other words, every name consists of at least one word and the first letter of each word in the name is capitalized (*including* the first word).
 
-> Example: `Dfl::Observer::Window::GetErrorCode()`
+> Example: `Dfl::UI::Window::GetHandle()`
 
 ### Names 
 #### Classes, Enum classes, Enum class fields, Structs, Constant expressions
 Class, Enum class, Enum class field, Struct and Constant expression names consist of nouns or noun-like words or phrases.
 
 > Example: `Dfl::Hardware::Device`
-
-> [!IMPORTANT]
-> Enum class fields representing errors have an additional convention used. The success code is always `Success`. Non success codes always have `Error` or `Warning` appended. If applicable, non success codes are prefixed with an abbreviation representing the API which the error code is related to. Example, upon Vulkan command pool creation error, Dragonfly will throw a `VkCmdPoolInitError` which is a field of the `Dfl::Graphics::Renderer::Error` enum class.
 
 #### Functions
 Function names begin with a verb and end with a noun or noun-like phrase. 
