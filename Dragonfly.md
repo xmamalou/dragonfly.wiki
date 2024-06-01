@@ -22,9 +22,15 @@ constexpr uint32_t EngineVersion{ MakeVersion(0, 1, 0) };
 The engine version. Currently: ***0.1.0***
 
 ### "S.I." Unit Multipliers
-- `constexpr uint64_t Dfl::Kilo`, 2^10
-- `constexpr uint64_t Dfl::Mega`, 2^20
-- `constexpr uint64_t Dfl::Giga`, 2^30
+```cpp
+constexpr uint32_t Kilo{ MakeBinaryPower(10) };
+```
+```cpp
+constexpr uint32_t Mega{ MakeBinaryPower(20) };
+```
+```cpp
+constexpr uint32_t Giga{ MakeBinaryPower(30) };
+```
 
 ### NoOptions
 ```cpp
