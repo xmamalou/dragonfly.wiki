@@ -1,10 +1,10 @@
-# Windows (`Dragonfly.Observer.Window` module)
+# Window Class (`Dragonfly.Observer.Window` module)
 Windows are what Dragonfly renders to.
 
 > [!NOTE]
-> Unless otherwise specified, all identifiers mentioned here belong in the `Dfl::Observer` namespace
+> Unless otherwise specified, all identifiers mentioned here belong in the `Dfl::UI` namespace
 
-## Constant Expressions
+## Static members
 ### DefaultWidth
 ```cpp
 static constexpr uint32_t Window::DefaultWidth{ 1920 };
@@ -23,22 +23,13 @@ static constexpr std::array<uint32_t, 2> Window::DefaultResolution{ DefaultWidth
 ```
 Represents a common window resolution.
 
-## Enumerations
-### Error
+### DefaultRate
 ```cpp
-enum class Window::Error { 
-    Success              = 0,
-    Win32WindowInitError = -0x2101
-};
+static constexpr uint32_t DefaultRate{ 60 };
 ```
-Represents possible errors a window might receive upon creation.
-- `Success`: The window has not encountered any issues.
-- `Win32WindowInitError`: The window could not be created. 
+Represents a common framerate.
 
-> [!TIP]
-> Dragonfly marks error enumerations as `[[ nodiscard ]]`. It's good practice to always check the returning error code
-
-## Structures
+## Types
 ### Info
 ```cpp
 struct Window::Info {
@@ -60,13 +51,20 @@ Contains information a window will use during creation.
 - `Position`: The position of the window in screen coordinates.
 - `Window Title`: The title of the window. Supports UTF-8 characters.
 
-## Class
-### Window
+### Handles
 ```cpp
-class Window;
+struct Handles {
+  const HWND hWin32Window{ nullptr };
+};
 ```
+A struct containing the handles used by the window class.
+- `hWin32Window`: The Win32 API window handle.
 
-#### Constructor
+> [!TIP]
+> `Dfl::Session::Handles` is statically convertible to `HWND`. Conversion returns the value contained in `Dfl::Session::Handles::hWin32Window`.
+
+## Functions
+### *Constructor*
 ```cpp
 Window::Window(const Info& info);
 ```
@@ -78,29 +76,41 @@ Constructs a window object with the properties specified in [`Info`](#Info).
 > [!CAUTION]
 > A Window object **SHALL NOT** be accessed concurrently by multiple threads. Undefined behaviour **WILL** occur.
 
-#### Destructor
+> [!WARNING]
+> Upon failure, the constructor throws an error that inherits from the `Dfl::Error::Generic` class.
+
+### *Destructor*
 ```cpp
 Window::~Window();
 ```
-Destroys a window object.
+Destroys a window object and destroys the resources claimed by its handle(s).
 
-#### GetErrorCode
-```cpp
-const Window::Error Window::GetErrorCode() const noexcept;
-```
-Returns an error code that the constructor may have thrown (see [`Error`](#Error)).
-
-#### GetHandle
+### GetHandle
 ```cpp
 const HWND Window::GetHandle() const noexcept;
 ```
-Returns the Win32 API HWND for the current window.
+Get a window handle
+#### Returns 
+A HWND handle to the window created by the Win32 API.
 
-> [!IMPORTANT]
-> It is planned for Dragonfly to detect possible changes that could invalidate its current swapchain. Currently, however, this is not done. 
+> [!CAUTION]
+> Do NOT attempt to destroy a window using its handle and the relevant Win32 API function. The destructor takes care of that.
 
-#### GetCloseStatus
+### GetCloseStatus
 ```cpp
 const bool Window::GetCloseStatus() const noexcept;
 ```
-Returns whether the window should close.
+Query whether a window should close
+#### Returns 
+`true` if the window is to close. `false` otherwise.
+
+
+### SetTitle
+```cpp
+const Window& SetTitle(const wchar_t* newTitle) const noexcept;
+```
+Sets a new title for the window.
+#### Parameters
+- `newTitle`: the new title for the window.
+#### Returns 
+A left reference to self.
