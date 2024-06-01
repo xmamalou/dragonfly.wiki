@@ -2,37 +2,37 @@
 Windows are what Dragonfly renders to.
 
 > [!NOTE]
-> Unless otherwise specified, all identifiers mentioned here belong in the `Dfl::UI` namespace
+> Unless otherwise specified, all identifiers mentioned here belong in the `Dfl::UI::Window` namespace
 
 ## Static members
 ### DefaultWidth
 ```cpp
-static constexpr uint32_t Window::DefaultWidth{ 1920 };
+static constexpr uint32_t DefaultWidth{ 1920 };
 ```
 Represents a common window width.
 
 ### DefaultWidth
 ```cpp
-static constexpr uint32_t Window::DefaultHeight{ 1080 };
+static constexpr uint32_t DefaultHeight{ 1080 };
 ```
 Represents a common window height.
 
 ### DefaultResolution
 ```cpp
-static constexpr std::array<uint32_t, 2> Window::DefaultResolution{ DefaultWidth, DefaultHeight };
+static constexpr std::array<uint32_t, 2> DefaultResolution{ DefaultWidth, DefaultHeight };
 ```
 Represents a common window resolution.
 
 ### DefaultRate
 ```cpp
-static constexpr uint32_t Window::DefaultRate{ 60 };
+static constexpr uint32_t DefaultRate{ 60 };
 ```
 Represents a common framerate.
 
 ## Types
 ### Info
 ```cpp
-struct Window::Info {
+struct Info {
    std::array<uint32_t, 2>         Resolution{ DefaultResolution };
    std::array<uint32_t, 2>         View{ DefaultResolution };
    bool                            DoFullscreen{ false };
@@ -53,7 +53,7 @@ Contains information a window will use during creation.
 
 ### Handles
 ```cpp
-struct Window::Handles {
+struct Handles {
   const HWND hWin32Window{ nullptr };
 };
 ```
@@ -66,7 +66,7 @@ A struct containing the handles used by the window class.
 ## Functions
 ### *Constructor*
 ```cpp
-Window::Window(const Info& info);
+Window(const Info& info);
 ```
 Constructs a window object with the properties specified in [`Info`](#Info). 
 
@@ -81,13 +81,13 @@ Constructs a window object with the properties specified in [`Info`](#Info).
 
 ### *Destructor*
 ```cpp
-Window::~Window();
+~Window();
 ```
 Destroys a window object and destroys the resources claimed by its handle(s).
 
 ### GetHandle
 ```cpp
-const HWND Window::GetHandle() const noexcept;
+const HWND GetHandle() const noexcept;
 ```
 Get a window handle
 #### Returns 
@@ -98,7 +98,7 @@ A HWND handle to the window created by the Win32 API.
 
 ### GetCloseStatus
 ```cpp
-const bool Window::GetCloseStatus() const noexcept;
+const bool GetCloseStatus() const noexcept;
 ```
 Query whether a window should close
 #### Returns 
@@ -107,7 +107,7 @@ Query whether a window should close
 
 ### SetTitle
 ```cpp
-const Window& Window::SetTitle(const wchar_t* newTitle) const noexcept;
+const Window& SetTitle(const wchar_t* newTitle) const noexcept;
 ```
 Sets a new title for the window.
 #### Parameters
