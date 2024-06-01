@@ -25,7 +25,7 @@ Represents a common window resolution.
 
 ### DefaultRate
 ```cpp
-static constexpr uint32_t DefaultRate{ 60 };
+static constexpr uint32_t Window::DefaultRate{ 60 };
 ```
 Represents a common framerate.
 
@@ -53,7 +53,7 @@ Contains information a window will use during creation.
 
 ### Handles
 ```cpp
-struct Handles {
+struct Window::Handles {
   const HWND hWin32Window{ nullptr };
 };
 ```
@@ -107,7 +107,7 @@ Query whether a window should close
 
 ### SetTitle
 ```cpp
-const Window& SetTitle(const wchar_t* newTitle) const noexcept;
+const Window& Window::SetTitle(const wchar_t* newTitle) const noexcept;
 ```
 Sets a new title for the window.
 #### Parameters
