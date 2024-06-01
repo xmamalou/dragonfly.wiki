@@ -31,6 +31,7 @@ constexpr uint32_t Mega{ MakeBinaryPower(20) };
 ```cpp
 constexpr uint32_t Giga{ MakeBinaryPower(30) };
 ```
+Multipliers for units. Useful for denoting big sizes
 
 ### NoOptions
 ```cpp
