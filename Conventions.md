@@ -1,24 +1,6 @@
 # Conventions
 I have set down a couple of conventions for myself to use when making Dragonfly. This page describes these conventions.
 
-## Organization
-
-Dragonfly is split into modules. Module file names are named using the following convention:
-
-```
-Dragonfly[.SubNamespace[(.ClassName|-ModulePartitionName)]].ixx
-```
-where square brackets denote the enclosed part to be optional and `(.ClassName|-ModulePartitionName)` denoting either a dot (`.`) followed by a class name or a dash (`-`) followed by a name that represents the partial module (***NOTE:*** both cannot appear at once). `SubNamespace` and `ClassName` represent the possible namespace that is defined in the module and the possible name of the class that is defined in the same module respectively.
-
-Module names themselves use the same name, without the file extension and replacing dashes with colons (`:`), for module partitions.
-
-Modules that end in `.ClassName` export a class with name `ClassName`, which represents the core object the module is about, and is **guaranteed** to contain the following types:
-- a struct with name `Info` (so `ClassName::Info`), which represents a struct of parameters to be passed to the afore-mentioned class's constructor.
-- an enum class with name `Error` (so `ClassName::Error`), which represents possible error codes that will be stored in a `ClassName` object.
-
-> [!NOTE]
-> Whatever other types are defined in the main classes but are not meant to be used by the end programmer won't be mentioned in the documentation.
-
 ## Naming conventions
 ### Root namespace
 Every Dragonfly name is contained within the `Dfl` namespace. 
@@ -46,27 +28,11 @@ Function names begin with a verb and end with a noun or noun-like phrase.
 > Example: `Dfl::MakeVersion`
 
 #### Parameters and Struct/Class members
-Struct and Class members follow the naming conventions described [here](#classes-enum-classes-structs-constant-expressions). They follow ***PascalCase***. However, if any such member is either a pointer OR a handle, where it gets prefixed with `p` or `h` respectively.
+Struct and Class members follow the naming conventions described [here](#classes-enum-classes-structs-constant-expressions). They follow ***PascalCase***. However, if any such member is either a pointer (including smart pointers) OR a handle, where it gets prefixed with `p` or `h` respectively. References *don't* get prefixed.
 
 > [!NOTE]
-> By *handle*, it is meant here any type that really is just an underlying pointer. In other words, if a type is, in reality, a pointer type but its type name doesn't use an asterisk `*`, then an identifier of that type gets a name prefixed with `h`. Also, the amount of `p`s prefixed to an identifier name is equal to the amount of asterisks in its type name. So, an identifier of type `const char**` would be named something like `ppName`.
-
-> Example: `pAssocWindow`, which is a member of `Dfl::Graphics::Renderer::Info` and of type `Dfl::Observer::Window * const`
+> By *handle*, it is meant here any type that really is just an underlying pointer. In other words, if a type is, in reality, a pointer type that has been `typedef`'d. Also, the amount of `p`s prefixed to an identifier name is equal to the amount of asterisks in its type name. So, an identifier of type `const char**` would be named something like `ppName`.
 
 Iff an identifier represents an array or array-like type, it must be named using a noun or noun-like phrase in *plural*. Iff the identifier is an array or array-like type containing pointer or handle types, the prefix rule still applies.
 
-Function parameters **always** follow ***camelCase***. The rule of prefixing pointer or handle types with `p` and `h` still applies.
-
-## Error Codes
-Error codes are represented by a signed 16-bit integer.
-
-Errors are **always** negative. Warnings are **always** positive. Success with no warnings is **always** 0.
-
-The first 4 bits of the error code represent the API that the error is associated with. For now, these are the following numbers used:
-- `0x1XXX` for generic error codes, std library error codes or STL error codes.
-- `0x2XXX` for Win32 or Windows API error codes.
-- `0x4XXX` for Vulkan error codes.
-
-The next 4 bits represent a general category that the error code is about. Example: for Vulkan error codes, an error code with the 8 highest bits being `0x42XX` represents device related errors.
-
-The last 8 bits represent the error code itself. Example, `0x4201` represents a Vulkan error (`4`) that concerns devices (`2`) and specifically initialization failure (`01`).
+Function parameters **always** follow ***camelCase***. The rule of prefixing pointer or handle types with `p` and `h` still applies, at least for non-internal functions.
