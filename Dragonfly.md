@@ -7,12 +7,22 @@
 consteval uint32_t MakeVersion(uint32_t major, uint32_t minor, uint32_t patch);
 ```
 Compose a version number.
+#### Parameters
+- `major`: A number representing the major version.
+- `minor`: A number representing the minor version.
+- `patch`: A number representing a patch.
+#### Returns
+A number unique to the version number.
 
 ### MakeBinaryPower
 ```cpp
 consteval uint64_t MakeBinaryPower(uint64_t power);
 ```
-Raise 2 to `power`.
+Create a power of two (2).
+#### Parameters
+- `power`: The power to raise 2 to.
+#### Returns 
+A number equal to 2^`power`.
 
 ## Constant Expressions
 ### EngineVersion
