@@ -1,39 +1,13 @@
-# Sessions (`Dragonfly.Hardware.Session` module)
+# Session Class (`Dragonfly.Hardware.Session` section)
 Sessions are used as a hub for host information and hold Vulkan instances.
 
 > [!NOTE]
 > Unless otherwise specified, all identifiers mentioned here belong in the `Dfl::Hardware` namespace
 
 > [!NOTE]
-> Dragonfly requires Vulkan 1.3 and newer to work.
+> Dragonfly expects Vulkan to be version 1.3 or newer
 
-## Enumerations
-### Error
-```cpp
-enum class [[nodiscard]] Session::Error{
-  Success                 = 0,
-  // errors
-  VkInstanceCreationError = -0x4101,
-  VkBadDriverError        = -0x4102,
-  VkNoDevicesError        = -0x4201,
-  VkNoLayersError         = -0x4301,
-  VkNoExpectedLayersError = -0x4302,
-  VkDebuggerCreationError = -0x4402,
-};
-```
-Represents possible errors a session might receive upon creation.
-- `Success`: The session has not encountered any issue.
-- `VkInstanceCreationError`: A generic error was encountered whilst creating the Vulkan Instance.
-- `VkBadDriverError`: The Vulkan driver is outdated or has shown some other issue.
-- `VkNoDevicesError`: No Vulkan capable devices were found on the computer.
-- `VkNoLayersError`: (Applicable if Debugging is enabled) No Vulkan layers were found on the device.
-- `VkNoExpectedLayersError`: (Applicable if Debugging is enabled) The desired Vulkan layers were not found.
-- `VkDebuggerCreationError`: (Applicable if Debugging is enabled) A generic error was encountered whilst creating the debugger.
-
-> [!TIP]
-> Dragonfly marks error enumerations as [[ nodiscard ]]. It's good practice to always check the returning error code.
-
-## Structures
+## Types
 ### Info
 ```cpp
 struct Session::Info{
@@ -48,58 +22,87 @@ Contains information a session will use during creation.
 - `AppVersion`: A number representing the version of the app.
 - `DoDebug`: Whether Dragonfly should activate debugging functionality.
 
-### Processor
+### Characteristics
 ```cpp
-struct Session::Processor{
-  const Count{ 0 };
-  const Speed{ 0 };
+struct Session::Characteristics{
+  const Processor CPU{ };
+  const uint64_t Memory{ 0 };
 }
 ```
 Contains information about the host's processor.
-- `Count`: Amount of logical cores.
-- `Speed`: Speed of the processor, in MHz.
+- `CPU`: Information about the CPU.
+- `Memory`: Size of memory, in MB.
 
-## Class
-### Session
+### Characteristics::Processor
 ```cpp
-class Session;
+struct Session::Characteristics::Processor{
+  const uint32_t Count{ 0 };
+  const uint64_t Speed{ 0 };
+}
 ```
+Contains information about the host's processor.
+- `Count`: The amount of logical cores in the processor.
+- `Speed`: The speed of the processor, in MHz.
 
-#### Constructor
+### Handles
+```cpp
+struct Handles {
+  const VkInstance                    hInstance{ nullptr };
+  const VkDebugUtilsMessengerEXT      hDbMessenger{ nullptr };
+  const std::vector<VkPhysicalDevice> hDevices{};
+};
+```
+Contains the handles useful to the session.
+- `hInstance`: The Vulkan instance for the session.
+- `hDbMessenger`: The debugging messenger handle used by the session (if debugging is enabled).
+- `hDevices`: An array of physical Vulkan capable device handles found in the host machine.
+
+## Functions
+### *Constructor*
 ```cpp
 Session::Session(const Info& info);
 ```
-Constructs a Session object with the properties specified in [`Info`](#Info).
+Constructs a Session object with the properties specified in [`Info`](#Info). Creates a Vulkan Instance.
 
-#### Destructor
+> [!WARNING]
+> Upon an error, the constructor throws an error which inherits from type `Dfl::Error::Generic`
+
+### *Destructor*
 ```cpp
 Session::~Session();
 ```
-Destroys a Session object.
+Destroys a Session object, including the Vulkan Instance it creates.
 
-#### GetErrorCode
+### GetInstance
 ```cpp
-const Session::Error Session::GetErrorCode() const noexcept;
+const VkInstance Session::GetInstance() const noexcept;
 ```
-Returns an error code that the constructor may have thrown (see [`Error`](#Error)).
+Returns the Vulkan instance created for the session.
 
-#### GetCPU
-```cpp
-const Processor Session::GetCPU() const noexcept;
-```
-Returns a struct of type `Processor` that contains information about the host's processor.
+> [!CAUTION]
+> Do not attempt to destroy the Vulkan instance on your own. The destructor takes care of that.
 
-#### GetMemory
-```cpp
-const uint64_t Session::GetMemory() const noexcept;
-```
-Returns the amount of memory in the host.
-
-> [!IMPORTANT]
-> Currently, Dragonfly gathers no data on the memory of the host.
-
-#### GetDeviceCount
+### GetDeviceCount
 ```cpp
 const uint64_t Session::GetDeviceCount() const noexcept;
 ```
 Returns the amount of Vulkan capable devices on the computer.
+
+### GetDeviceName
+```cpp
+const std::string Session::GetDeviceName(const uint32_t& index) const noexcept;
+```
+Returns the name of the device pointed to by the index. Returns "N/A" if index is out of bounds.
+
+### GetDeviceHandle
+```cpp
+const VkPhysicalDevice Session::GetDeviceHandle(const uint32_t& index) const noexcept;
+```
+Returns the handle of the physical device pointed to by the index. Returns `nullptr` if index is out of bounds.
+
+### GetCharacteristics
+```cpp
+const Characteristics& Session::GetCharacteristics() const noexcept;
+```
+Returns a reference to a [`Session::Characteristics`](#Characteristics) struct, containing information about the host.
+
