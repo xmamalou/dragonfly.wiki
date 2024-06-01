@@ -225,5 +225,5 @@ A `VkPhysicalDevice` of the physical device associated with the object.
 const std::vector<Queue::Family> GetQueueFamilies() const noexcept;
 ```
 Get the queue families of the device.
-### Returns
+#### Returns
 An `std::vector` of `Queue::Family` that contains all the families of the device that meet the specifications passed to the device during its creation.
