@@ -210,7 +210,7 @@ Get the logical device created by Vulkan.
 A `VkDevice` handle of the logical device associated with the object.
 
 > [!CAUTION]
-> Do NOT attempt to destroy the device using the Vulkan API directly. The constructor takes care of that.
+> Do NOT attempt to destroy the device using the Vulkan API directly. The destructor takes care of that.
 
 ### GetPhysicalDevice
 ```cpp
