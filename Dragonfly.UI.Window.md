@@ -23,12 +23,6 @@ static constexpr std::array<uint32_t, 2> DefaultResolution{ DefaultWidth, Defaul
 ```
 Represents a common window resolution.
 
-### DefaultRate
-```cpp
-static constexpr uint32_t DefaultRate{ 60 };
-```
-Represents a common framerate.
-
 ## Types
 ### Info
 ```cpp
@@ -36,8 +30,6 @@ struct Info {
    std::array<uint32_t, 2>         Resolution{ DefaultResolution };
    std::array<uint32_t, 2>         View{ DefaultResolution };
    bool                            DoFullscreen{ false };
-   bool                            DoVsync{ true };
-   uint32_t                        Rate{ 60 };
    std::array<int, 2>              Position{ {0, 0} };
    std::basic_string_view<wchar_t> WindowTitle{ L"Dragonfly App" }; 
 };
@@ -46,8 +38,6 @@ Contains information a window will use during creation.
 - `Resolution`: The resolution of the window.
 - `View`: Currently reserved and not used.
 - `DoFullscreen`: Whether the window should enter fullscreen.
-- `DoVsync`: Currently used only by renderer objects. Decides whether the renderer uses Vsync (specifically Mailbox mode).
-- `Rate`: Framerate for the renderer. Ignored if `DoVsync == true` unless the device the renderer uses doesn't support Mailbox mode.
 - `Position`: The position of the window in screen coordinates.
 - `Window Title`: The title of the window. Supports UTF-8 characters.
 
@@ -62,6 +52,17 @@ A struct containing the handles used by the window class.
 
 > [!TIP]
 > `Dfl::Session::Handles` is statically convertible to `HWND`. Conversion returns the value contained in `Dfl::Session::Handles::hWin32Window`.
+
+### Rectangle
+```cpp
+enum class Rectangle {
+  Resolution,
+  Position
+};
+```
+An enumeration representing possible interpretations of a "rectangle" associated with a window.
+- `Resolution`: The resolution of the window.
+- `Position`: The position of (the top corner of) the window.
 
 ## Functions
 ### *Constructor*
@@ -90,8 +91,9 @@ Destroys a window object and destroys the resources claimed by its handle(s).
 const HWND GetHandle() const noexcept;
 ```
 Get a window handle
-#### Returns 
-A HWND handle to the window created by the Win32 API.
+| RETURNS |
+| --- | 
+| A HWND handle to the window created by the Win32 API. |
 
 > [!CAUTION]
 > Do NOT attempt to destroy a window using its handle and the relevant Win32 API function. The destructor takes care of that.
@@ -101,16 +103,51 @@ A HWND handle to the window created by the Win32 API.
 const bool GetCloseStatus() const noexcept;
 ```
 Query whether a window should close
-#### Returns 
-`true` if the window is to close. `false` otherwise.
+| RETURNS |
+| --- | 
+| `true` if the window is to close. `false` otherwise. |
 
+### GetRectangle
+```cpp
+template< Rectangle R >
+const std::array< uint32_t, 2 > GetRectangle() const noexcept;
+```
+Query the position or size of a window.
+| TEMPLATE PARAMETERS | |
+| --- | --- |
+| `R`| Which rectangle (position or size) to get. |
+
+| RETURNS |
+| --- | 
+| The requested rectangle. |
 
 ### SetTitle
 ```cpp
 const Window& SetTitle(const wchar_t* newTitle) const noexcept;
 ```
-Sets a new title for the window.
-#### Parameters
-- `newTitle`: the new title for the window.
-#### Returns 
-A left reference to self.
+Set a new title for the window.
+| PARAMETERS | |
+| --- | --- |
+| `newTitle`| the new title for the window. |
+
+| RETURNS |
+| --- | 
+| An lvalue reference to `Window` of self. |
+
+### SetRectangle
+```cpp
+template< Rectangle R >
+const Window& SetRectangle(std::array<uint32_t, 2>&& newRect) const noexcept;
+```
+Set the position or size of a window.
+| TEMPLATE PARAMETERS | |
+| --- | --- |
+| `R`| Which rectangle (position or size) to set. |
+
+| PARAMETERS | |
+| --- | --- |
+| `newRect`| An rvalue reference to a 2D STL array representing the new rectangle. |
+
+| RETURNS |
+| --- | 
+| An lvalue reference to `Window` of self. |
