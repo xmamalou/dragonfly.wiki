@@ -176,8 +176,9 @@ A structure representing the handles of the device.
 Device(const Info& info);
 ```
 Constructs a device object.
-#### Parameters
-- `info`: The info the device will use for creation. See [`Info`](#Info)
+| PARAMETERS | |
+| --- | --- |
+| `info` | The info the device will use for creation. See [`Info`](#Info) |
 
 ### *Destructor*
 ```cpp
@@ -190,24 +191,27 @@ Destructs a device, deallocates stage memory of the device, frees relevant resou
 const Session& GetSession() const noexcept;
 ```
 Get the parent session of the device
-#### Returns
-An lvalue reference to the session the device is the child of.
+| RETURNS |
+| --- |
+| An lvalue reference to [`Dfl::Hardware::Session`](#https://github.com/xmamalou/dragonfly/wiki/Dragonfly.Hardware.Session) of the session the device is the child of. |
 
 ### GetCharacteristics
 ```cpp
 const Characteristics& GetCharacteristics() const noexcept;
 ```
 Get the characteristics of the device
-#### Returns 
-An lvalue reference of [`Device::Characteristics`](#Characteristics).
+| RETURNS |
+| --- |
+| An lvalue reference of [`Device::Characteristics`](#Characteristics). |
 
 ### GetDevice
 ```cpp
 const VkDevice GetDevice() const noexcept;
 ```
 Get the logical device created by Vulkan.
-#### Returns
-A `VkDevice` handle of the logical device associated with the object.
+| RETURNS |
+| --- |
+| A `VkDevice` handle of the logical device associated with the object. |
 
 > [!CAUTION]
 > Do NOT attempt to destroy the device using the Vulkan API directly. The destructor takes care of that.
@@ -217,13 +221,15 @@ A `VkDevice` handle of the logical device associated with the object.
 const VkPhysicalDevice GetPhysicalDevice() const noexcept;
 ```
 Get the physical device associated with the object.
-#### Returns
-A `VkPhysicalDevice` of the physical device associated with the object.
+| RETURNS |
+| --- |
+| A `VkPhysicalDevice` of the physical device associated with the object. |
 
 ### GetQueueFamilies
 ```cpp
 const std::vector<Queue::Family> GetQueueFamilies() const noexcept;
 ```
 Get the queue families of the device.
-#### Returns
-An `std::vector` of `Queue::Family` that contains all the families of the device that meet the specifications passed to the device during its creation.
+| RETURNS |
+| --- |
+| An `std::vector` of `Queue::Family` that contains all the families of the device that meet the specifications passed to the device during its creation. |
