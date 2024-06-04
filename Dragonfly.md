@@ -7,22 +7,28 @@
 consteval uint32_t MakeVersion(uint32_t major, uint32_t minor, uint32_t patch);
 ```
 Compose a version number.
-#### Parameters
-- `major`: A number representing the major version.
-- `minor`: A number representing the minor version.
-- `patch`: A number representing a patch.
-#### Returns
-A number unique to the version number.
+| PARAMETERS | |
+| --- | --- |
+| `major`| A number representing the major version. |
+| `minor`| A number representing the minor version. |
+| `patch`| A number representing a patch. |
+
+| RETURNS |
+| --- |
+| A number unique to the version number. |
 
 ### MakeBinaryPower
 ```cpp
 consteval uint64_t MakeBinaryPower(uint64_t power);
 ```
 Create a power of two (2).
-#### Parameters
-- `power`: The power to raise 2 to.
-#### Returns 
-A number equal to 2^`power`.
+| PARAMETERS | |
+| --- | --- |
+| `power`| The power to raise 2 to. |
+
+| RETURNS |
+| --- |
+| A number equal to 2^`power`. |
 
 ## Constant Expressions
 ### EngineVersion
@@ -40,6 +46,12 @@ constexpr uint32_t Mega{ MakeBinaryPower(20) };
 ```
 ```cpp
 constexpr uint32_t Giga{ MakeBinaryPower(30) };
+```
+```cpp
+constexpr uint32_t Tera{ MakeBinaryPower(40) };
+```
+```cpp
+constexpr uint32_t Peta{ MakeBinaryPower(50) };
 ```
 Multipliers for units. Useful for denoting big sizes
 
