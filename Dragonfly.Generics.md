@@ -342,7 +342,7 @@ An alias to a wide character STL string. Useful for strings passed to the Win32 
 ### LinkedList
 ```cpp
 template< typename T >
-using LinkedList = Treee< T, 1 >;
+using LinkedList = Tree< T, 1 >;
 ```
 A linked list. Equivalent to a [`Dfl::Generics::Tree`](#Tree) object, with only one branch per node.
 ```mermaid
@@ -358,6 +358,6 @@ graph LR;
 ### Binary Tree
 ```cpp
 template< typename T >
-using LinkedList = Treee< T, 2 >;
+using LinkedList = Tree< T, 2 >;
 ```
 A binary tree. Equivalent to a [`Dfl::Generics::Tree`](#Tree) object, with only two branches per node.
