@@ -193,7 +193,7 @@ const Session& GetSession() const noexcept;
 Get the parent session of the device
 | RETURNS |
 | --- |
-| An lvalue reference to [`Dfl::Hardware::Session`](#https://github.com/xmamalou/dragonfly/wiki/Dragonfly.Hardware.Session) of the session the device is the child of. |
+| An lvalue reference to [`Dfl::Hardware::Session`](https://github.com/xmamalou/dragonfly/wiki/Dragonfly.Hardware.Session) of the session the device is the child of. |
 
 ### GetCharacteristics
 ```cpp
@@ -202,7 +202,7 @@ const Characteristics& GetCharacteristics() const noexcept;
 Get the characteristics of the device
 | RETURNS |
 | --- |
-| An lvalue reference of [`Device::Characteristics`](#Characteristics). |
+| An lvalue reference to [`Device::Characteristics`](#Characteristics). |
 
 ### GetDevice
 ```cpp
