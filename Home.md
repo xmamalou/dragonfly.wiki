@@ -4,4 +4,4 @@ Welcome to the Dragonfly wiki! This serves as a place to document both Dragonfly
 
 This also means that whatever is in this documentation is subject to change.
 
-The declarations and definitions of Dragonfly's components can be found across its modules.
+The declarations and definitions of Dragonfly's components can be found [here](https://github.com/xmamalou/dragonfly/blob/master-cpp/Dragonfly/Dragonfly.hxx)
