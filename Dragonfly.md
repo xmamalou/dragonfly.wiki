@@ -28,7 +28,7 @@ Create a power of two (2).
 
 | RETURNS |
 | --- |
-| A number equal to 2^`power`. |
+| A number equal to $2^\text{power}$. |
 
 ## Constant Expressions
 ### EngineVersion
