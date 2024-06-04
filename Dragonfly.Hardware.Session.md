@@ -81,8 +81,9 @@ Destroys a Session object, including the Vulkan Instance it creates.
 const VkInstance GetInstance() const noexcept;
 ```
 Get the handle of the Vulkan instance created for the session.
-#### Returns
-A handle of type `VkInstance`.
+| RETURNS |
+| --- |
+| A handle of type `VkInstance`. |
 
 > [!CAUTION]
 > Do not attempt to destroy the Vulkan instance on your own. The destructor takes care of that.
@@ -92,34 +93,42 @@ A handle of type `VkInstance`.
 const uint64_t GetDeviceCount() const noexcept;
 ```
 Query the amount of physical Vulkan-capable devices on the system
-#### Returns
-A number representing the size of the physical device array (See [`Session::Handles`](#Handles)).
+| RETURNS |
+| --- |
+| A number representing the size of the physical device array (See [`Session::Handles`](#Handles)). |
 
 ### GetDeviceName
 ```cpp
 const std::string GetDeviceName(const uint32_t& index) const noexcept;
 ```
 Get a physical device's name.
-#### Parameters
-- `index`: An index representing the device in the device array (See [`Session::Handles`](#Handles)).
-#### Returns
-The name of the device pointed to by `index`. "N/A" otherwise.
+| PARAMETERS | |
+| --- | --- |
+| `index` | An index representing the device in the device array (See [`Session::Handles`](#Handles)). |
+
+| RETURNS |
+| --- |
+| The name of the device pointed to by `index`. "N/A" otherwise. |
 
 ### GetDeviceHandle
 ```cpp
 const VkPhysicalDevice GetDeviceHandle(const uint32_t& index) const noexcept;
 ```
 Get a physical device.
-#### Parameters
-- `index`: An index representing the device in the device array (See [`Session::Handles`](#Handles)).
-#### Returns
-A handle of type `VkPhysicalDevice` if index is within bounds. `nullptr` otherwise.
+| PARAMETERS | |
+| --- | --- |
+| `index` | An index representing the device in the device array (See [`Session::Handles`](#Handles)). |
+
+| RETURNS |
+| --- |
+| A handle of type `VkPhysicalDevice` if index is within bounds. `nullptr` otherwise. |
 
 ### GetCharacteristics
 ```cpp
 const Characteristics& GetCharacteristics() const noexcept;
 ```
 Query information about the host
-#### Returns 
-A left reference to a struct of type [`Session::Characteristics`](#Characteristics).
+| RETURNS |
+| --- |
+| A left reference to a struct of type [`Session::Characteristics`](#Characteristics). |
 
